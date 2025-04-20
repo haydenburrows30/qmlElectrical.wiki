@@ -1,15 +1,464 @@
-Cable Calculators
+# Cable Calculators
 
-[Cable Current](cable_amps)
+## Cable Ampacity Calculator
 
-[Cable Charging](cable_charging)
+This document explains the calculations performed by the Cable Ampacity Calculator (`cable_ampacity.py`) for current carrying capacity and voltage drop of cables.
 
-[Transformer Line](transformer_line)
+---
 
-[Transmission Line](transmission_line)
+### 1. Base Ampacity
 
-[Voltage Drop](voltage_drop)
+- Looks up the closest standard cable size in a table for the selected insulation type (PVC or XLPE) and conductor material (Copper or Aluminum).
+- Returns the base ampacity in amperes.
+
+### 2. Ambient Temperature Correction
+
+- Uses a table of correction factors for standard ambient temperatures.
+- If the temperature is not an exact match, interpolates between the closest values.
+
+### 3. Grouping Correction
+
+- Uses a table of correction factors for the number of cables in a group.
+- If not an exact match, interpolates between the closest values.
+
+### 4. Installation Method Factor
+
+- Applies a correction factor based on installation method:
+  - Conduit, Tray, Direct Buried, Free Air, Wall Surface.
+
+### 5. Total Derated Ampacity
+
+**Formula:**  
+\[
+I_{\text{derated}} = I_{\text{base}} \times f_{\text{temp}} \times f_{\text{group}} \times f_{\text{install}}
+\]
+- \(I_{\text{base}}\): Base ampacity (A)
+- \(f_{\text{temp}}\): Ambient temperature correction factor
+- \(f_{\text{group}}\): Grouping correction factor
+- \(f_{\text{install}}\): Installation method factor
+
+### 6. Voltage Drop (per 100m)
+
+**Formula:**  
+\[
+\Delta V = I \times (R \cos\phi + X \sin\phi)
+\]
+- \(I\): Derated ampacity (A)
+- \(R\): Resistance per km (Ω/km)
+- \(X\): Reactance per km (Ω/km)
+- \(\phi\): Angle for power factor (default 0.85)
+- Result is given per 100 meters.
+
+### 7. Economic Sizing
+
+- Economic current density (A/mm²):
+  - Copper: 4.5
+  - Aluminum: 3.0
+- Finds the smallest cable size where:
+  \[
+  \text{size} \geq \frac{I_{\text{derated}}}{\text{economic current density}}
+  \]
+
+### 8. Recommended Size
+
+- Finds the smallest standard size whose derated ampacity meets or exceeds the calculated derated ampacity.
+
+## Cable Charging Current Calculator
+
+This document explains the calculation performed by the Cable Charging Calculator (`charging_calculator.py`) for cable charging current.
+
+---
+
+### 1. Charging Current Formula
+
+**Formula:**  
+\[
+I_c = 2\pi f C V L \times 10^{-6}
+\]
+
+- \(I_c\): Charging current (A)
+- \(f\): Frequency (Hz)
+- \(C\): Capacitance per unit length (μF/km)
+- \(V\): Voltage (kV)
+- \(L\): Cable length (km)
+- The \(10^{-6}\) factor converts μF to F and kV to V.
+
+### 2. Units
+
+- \(f\): Hertz (Hz)
+- \(C\): Microfarads per kilometer (μF/km)
+- \(V\): Kilovolts (kV)
+- \(L\): Kilometers (km)
+
+## Transformer Line Calculator
+
+This document explains the calculations performed by the Transformer Line Calculator (`transformer_line_calculator.py`) for transformer, line, load, protection, and voltage regulation analysis.
+
+---
+
+### 1. Transformer Impedance
+
+- **Per-unit impedance:**  
+  \[
+  z_{pu} = \frac{Z\%}{100}
+  \]
+- **Base impedance:**  
+  \[
+  Z_{base} = \frac{V^2}{S}
+  \]
+  - \(V\): transformer voltage (V)
+  - \(S\): transformer rating (VA)
+- **Actual impedance:**  
+  \[
+  Z = z_{pu} \times Z_{base}
+  \]
+- **R/X split:**  
+  \[
+  R = Z \cos(\arctan(X/R)), \quad X = Z \sin(\arctan(X/R))
+  \]
+
+### 2. Line Impedance
+
+\[
+Z_{line} = R_{line} \cdot L + j X_{line} \cdot L
+\]
+- \(R_{line}\), \(X_{line}\): resistance/reactance per km
+- \(L\): line length (km)
+
+### 3. Sequence Impedances
+
+- \(Z_1 = Z_{tx} + Z_{line}\)
+- \(Z_2 = Z_1\)
+- \(Z_0 = 0.85 Z_{tx} + 3 Z_{line}\)
+
+### 4. Fault Currents
+
+- **Three-phase:**  
+  \[
+  I_{3\phi} = \frac{V_{LL}}{\sqrt{3} |Z_1|}
+  \]
+- **Single-line-to-ground:**  
+  \[
+  I_{SLG} = \frac{3 V_{LN}}{|Z_1 + Z_2 + Z_0|}
+  \]
+- **Ground fault (delta primary):**  
+  Uses NGR referred to HV and zero-sequence path.
+
+- **LV side:**  
+  \[
+  I_{fault,LV} = \frac{V_{LL,LV}}{\sqrt{3} |Z_{tx,LV}|}
+  \]
+
+### 5. Voltage Drop
+
+- **Complex calculation:**  
+  \[
+  V_{drop} = I_{load} \cdot Z_{total}
+  \]
+  \[
+  V_{recv} = V_{send} - V_{drop}
+  \]
+  \[
+  \% \text{Drop} = (1 - |V_{recv}|/|V_{send}|) \times 100
+  \]
+
+### 6. Voltage Regulator
+
+- **Tap position:**  
+  \[
+  \text{Tap} = \text{round}\left(\frac{\text{required boost (\%)}}{\text{step size (\%)}}\right)
+  \]
+- **Regulated voltage:**  
+  \[
+  V_{reg} = V_{unreg} \times \left(1 + \frac{\text{actual boost (\%)}}{100}\right)
+  \]
+
+### 7. Protection Settings
+
+- **Relay pickup:**  
+  \[
+  I_{pickup} = 1.25 \times \text{FLC}
+  \]
+- **Trip time (IEC curve):**  
+  \[
+  t = \frac{a \cdot \text{TDS}}{(I/I_{pickup})^b - 1}
+  \]
+- **CT ratio:**  
+  Next standard size above pickup.
+
+### 8. Differential Protection
+
+- **CT ratios and pickup:**  
+  Based on transformer rating and FLC.
+
+### 9. Cable Sizing
+
+- **HV/LV cable size:**  
+  Selected based on calculated current and standard size thresholds.
+
+### 10. Harmonic Limits
+
+- **Harmonic current limits:**  
+  \[
+  I_{harmonic,n} = \frac{\text{limit (\%)} \times \text{FLC}}{100}
+  \]
+
+## Transmission Line Calculator
+
+This document explains the calculations performed by the Transmission Line Calculator (`transmission_calculator.py`) for overhead line parameters and performance.
+
+---
+
+### 1. Skin Effect
+
+**Formula:**  
+\[
+R_{ac} = R_{dc} \times \left[1 + 0.00477 \sqrt{f} \times (1 + 0.00403 (T - 20))\right]
+\]
+- \(R_{dc}\): DC resistance (Ω/km)
+- \(f\): Frequency (Hz)
+- \(T\): Conductor temperature (°C)
+
+### 2. Bundle GMR (Geometric Mean Radius)
+
+- For bundled conductors, GMR is calculated using the geometric mean of the sub-conductors and their spacing, with correct formulas for 2, 3, or 4 sub-conductors.
+
+### 3. Earth Return Impedance (Carson's Equations)
+
+**Formulas:**  
+\[
+D_e = 658.5 \sqrt{\frac{\rho_{earth}}{f}}
+\]
+\[
+Z_e = 4\pi f \times 10^{-4} + j \left[4\pi f \times 10^{-4} \ln\left(\frac{D_e}{\text{GMR}_{bundle}}\right)\right]
+\]
+- \(\rho_{earth}\): Earth resistivity (Ω·m)
+- \(f\): Frequency (Hz)
+- \(\text{GMR}_{bundle}\): Bundle geometric mean radius (m)
+
+### 4. Primary Parameters
+
+**Series Impedance:**  
+\[
+Z = R_{ac} + j\omega L
+\]
+- \(L\): Inductance (mH/km, converted to H/km)
+
+**Shunt Admittance:**  
+\[
+Y = G + j\omega C
+\]
+- \(C\): Capacitance (μF/km, converted to F/km)
+- \(G\): Conductance (S/km)
+
+### 5. Characteristic Impedance
+
+**Formula:**  
+\[
+Z_c = \sqrt{\frac{Z}{Y}}
+\]
+- Uses complex arithmetic and alternative calculation for numerical stability.
+
+### 6. Surge Impedance Loading (SIL)
+
+**Formula:**  
+\[
+\text{SIL} = \frac{V^2}{|Z_c|}
+\]
+- \(V\): Nominal voltage (kV)
+- \(Z_c\): Characteristic impedance (Ω)
+- Result in MW.
+
+### 7. Propagation Constant
+
+**Formula:**  
+\[
+\gamma = \sqrt{Z Y}
+\]
+\[
+\alpha = \Re(\gamma),\quad \beta = \Im(\gamma)
+\]
+
+### 8. ABCD Parameters
+
+For a line of length \(l\):
+
+\[
+A = D = \cosh(\gamma l)
+\]
+\[
+B = Z_c \sinh(\gamma l)
+\]
+\[
+C = \frac{\sinh(\gamma l)}{Z_c}
+\]
+
+- Uses alternative calculation for very long lines to avoid overflow.
+
+## Voltage Drop Calculator
+
+This document explains the calculations performed by the Voltage Drop Calculator (`voltage_drop_calculator.py`) for cable voltage drop and percentage drop.
+
+---
+
+### 1. Resistance and Reactance
+
+**Formulas:**  
+\[
+R_{\text{per meter}} = \frac{\rho}{A}
+\]
+- \(\rho\): Resistivity (Ω·mm²/m), 0.0168 for copper, 0.0278 for aluminum
+- \(A\): Cross-sectional area (mm²)
+
+\[
+X_{\text{per meter}} = 0.0001
+\]
+- Fixed value for reactance (Ω/m)
+
+### 2. Total Resistance and Reactance
+
+\[
+R_{\text{total}} = R_{\text{per meter}} \times L
+\]
+\[
+X_{\text{total}} = X_{\text{per meter}} \times L
+\]
+- \(L\): Cable length (m)
+
+### 3. Voltage Drop Calculation
+
+- **Single-phase:**  
+  \[
+  \Delta V = 2 \cdot I \cdot (R_{\text{total}} \cos\phi + X_{\text{total}} \sin\phi)
+  \]
+- **Three-phase:**  
+  \[
+  \Delta V = \sqrt{3} \cdot I \cdot (R_{\text{total}} \cos\phi + X_{\text{total}} \sin\phi)
+  \]
+- \(I\): Load current (A)
+- \(\cos\phi = 0.9\) (power factor)
+- \(\sin\phi = \sqrt{1 - 0.9^2}\)
+
+### 4. Drop Percentage
+
+\[
+\text{Drop \%} = \frac{\Delta V}{V_{\text{system}}} \times 100
+\]
+- \(V_{\text{system}}\): System voltage (V)
 
 [VR32 CL7](vr32)
 
-[Conductance Notes](conductance_notes)
+# VR32 CL-7 Calculator: Calculation Documentation
+
+This document explains the calculations performed by the VR32 CL-7 Calculator (`vr32_cl7_calculator.py`) for determining cable resistance, reactance, and impedance for a voltage regulator application.
+
+---
+
+### 1. Total Length
+
+**Formula:**  
+\[
+\text{Total Length (km)} = \text{Cable Length (km)} + \text{Load Distance (km)}
+\]
+
+### 2. Total Resistance and Reactance
+
+**Formulas:**  
+\[
+R_{\text{total}} = R_{\text{per km}} \times \text{Total Length (km)}
+\]
+\[
+X_{\text{total}} = X_{\text{per km}} \times \text{Total Length (km)}
+\]
+
+### 3. Adjustment for Generation Capacity
+
+- The resistance and reactance are adjusted to account for the effect of generation capacity (in MW):
+
+\[
+\text{Power Factor} = \frac{\text{Generation Capacity (kW)}}{1000}
+\]
+\[
+R_{\text{adj}} = R_{\text{total}} \times (1 + 0.05 \times \text{Power Factor})
+\]
+\[
+X_{\text{adj}} = X_{\text{total}} \times (1 + 0.08 \times \text{Power Factor})
+\]
+
+### 4. Impedance and Angle
+
+**Formulas:**  
+\[
+Z = \sqrt{R_{\text{adj}}^2 + X_{\text{adj}}^2}
+\]
+\[
+\theta = \arctan\left(\frac{X_{\text{adj}}}{R_{\text{adj}}}\right) \times \frac{180}{\pi}
+\]
+
+### 5. Results Table
+
+- The calculator provides a table of:
+  - Resistance (R) in Ω
+  - Reactance (X) in Ω
+  - Impedance (Z) in Ω
+  - Impedance Angle in degrees
+
+### 6. Plot Generation
+
+- Generates a bar chart of R, X, and Z values, with values labeled on each bar.
+
+## Impact of Conductance on Characteristic Impedance
+
+The **conductance parameter** has a significant impact on the characteristic impedance of a transmission line. Below is an explanation of this relationship.
+
+### Characteristic Impedance Formula
+
+In transmission line theory, the characteristic impedance ($Z_0$) is calculated as:
+
+$$
+Z_0 = \sqrt{\frac{Z}{Y}}
+$$
+
+Where:
+
+- **$Z$**: Series impedance per unit length ($R + j\omega L$)
+- **$Y$**: Shunt admittance per unit length ($G + j\omega C$)
+
+**Parameter definitions:**
+- $R$: Resistance per unit length ($\Omega$/km)
+- $L$: Inductance per unit length (H/km)
+- $G$: Conductance per unit length (S/km)
+- $C$: Capacitance per unit length (F/km)
+- $\omega$: Angular frequency ($2\pi f$)
+
+### Effects of Increasing Conductance ($G$)
+
+- **Magnitude Effect:**  
+  Higher conductance increases the shunt admittance ($Y$), which decreases the magnitude of $Z_0$ (since $Z_0$ is inversely proportional to $\sqrt{Y}$).
+
+- **Phase Angle Effect:**  
+  Increased conductance affects the phase angle of the characteristic impedance. With higher $G$, $Z_0$ tends to have a smaller (or even negative) phase angle, indicating more resistive or capacitive behavior.
+
+- **Losses:**  
+  Conductance represents leakage current in the insulation between conductors. Higher $G$ means higher dielectric losses.
+
+- **Signal Attenuation:**  
+  Increased conductance leads to higher signal attenuation along the line, reflected in the attenuation constant.
+
+### Practical Considerations
+
+- For a typical power transmission line, conductance is usually very small (near zero) due to high insulation resistance.
+- Under certain conditions (e.g., wet weather, aging insulation), conductance can increase, significantly affecting performance by:
+  - Lowering the characteristic impedance
+  - Increasing losses
+
+### Implementation Note
+
+In your implementation, you can observe this relationship in the calculation section. The alternative impedance calculation also demonstrates that as conductance ($G$) increases, the characteristic impedance magnitude decreases.
+
+### Key Concept
+
+The fundamental concept is:
+
+- **Characteristic impedance** ($Z_0 = \sqrt{Z/Y}$) depends only on the per-unit-length parameters ($R$, $L$, $G$, $C$), **not** on the total line length.
+- **ABCD parameters** do depend on the line length.

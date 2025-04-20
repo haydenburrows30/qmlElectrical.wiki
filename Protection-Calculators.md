@@ -4,8 +4,6 @@
 
 This document explains the calculations performed by the Battery Calculator (`battery_calculator.py`) for battery sizing and runtime.
 
----
-
 ### 1. Current Draw
 
 **Formula:**  
@@ -48,8 +46,6 @@ I = \frac{P}{V}
 ## Earthing Calculator
 
 This document explains the calculations performed by the Earthing Calculator (`earthing_calculator.py`) for substation/grid earthing design, following IEEE Standard 80.
-
----
 
 ### 1. Grid Resistance
 
@@ -112,8 +108,6 @@ A_{\text{mm}^2} = A_{\text{kcmil}} \cdot 0.5067
 
 This document explains the calculations performed by the Discrimination Analyzer (`discrimination_analyzer.py`) for relay coordination and time-current discrimination studies.
 
----
-
 ### 1. Relay Curve Equations
 
 **Formula:**  
@@ -147,8 +141,6 @@ Curve constants are defined for each curve type (IEC Standard Inverse, Very Inve
 ## Fault Current Calculator
 
 This document explains the calculations performed by the Fault Current Calculator (`fault_current_calculator.py`) for short-circuit analysis in three-phase AC systems (IEC 60909).
-
----
 
 ### 1. Per-Unit Impedance Calculations
 
@@ -262,8 +254,6 @@ This document explains the calculations performed by the Fault Current Calculato
 
 This document explains the calculations performed by the Overcurrent Protection Calculator (`overcurrent_calculator.py`) for MV cable protection and relay coordination.
 
----
-
 ### 1. Cable Impedance
 
 - **Resistance:**  
@@ -333,8 +323,6 @@ This document explains the calculations performed by the Overcurrent Protection 
 
 This document explains the calculations performed by the Protection Relay Calculator (`protection_relay.py`) for relay curve plotting, operating time, and cable fault current estimation.
 
----
-
 ### 1. Relay Operating Time (IEC Curves)
 
 **Formula:**  
@@ -389,8 +377,6 @@ Curve constants for each curve type:
 ## Instrument Transformer Calculator: Calculation Documentation
 
 This document explains the calculations performed by the Instrument Transformer Calculator (`instrument_transformer.py`) for CT (Current Transformer) and VT (Voltage Transformer) parameters.
-
----
 
 ### 1. CT Ratio
 
@@ -482,8 +468,6 @@ I_{fault,max} = I_{primary} \times ALF
 
 This feature helps determine the optimal padding resistance for Solkor protection schemes.
 
----
-
 ### Calculation Steps
 
 1. **Calculate Padding Resistance**
@@ -517,8 +501,6 @@ This feature helps determine the optimal padding resistance for Solkor protectio
 ## Instrument Transformer Naming
 
 This document explains the logic and calculations performed by the Transformer Naming Calculator (`transformer_naming.py`) for generating standard names and descriptions for CTs (Current Transformers) and VTs (Voltage Transformers).
-
----
 
 ### 1. Naming Format Construction
 

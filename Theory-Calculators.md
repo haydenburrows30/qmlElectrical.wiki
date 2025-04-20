@@ -4,7 +4,7 @@
 
 This document explains the calculations performed by the Harmonic Analysis Calculator (`harmonic_analysis.py`) for waveform synthesis and harmonic distortion analysis.
 
----
+
 
 ### 1. Waveform Synthesis
 
@@ -68,7 +68,7 @@ $$
 
 This document explains the calculations performed by the RLC Calculator (`rlc.py`) for analyzing series and parallel RLC circuits.
 
----
+
 
 ### 1. Resonant Frequency
 
@@ -140,7 +140,7 @@ $$
 
 This document explains the calculations performed by the Machine Calculator (`machine_calculator.py`) for electric machine characteristics.
 
----
+
 
 ### 1. Rated Current Calculation
 
@@ -253,7 +253,7 @@ If temperature rise exceeds the class limit, efficiency is reduced by up to 5% (
 
 This document explains the calculations performed by the Motor Calculator (`motor_calculator.py`) for determining electric motor starting characteristics.
 
----
+
 
 ### 1. Full Load Current (FLC)
 
@@ -382,7 +382,7 @@ F_{adj}: \text{Adjustment factor (0.6 for VFD, 0.8 for Soft Starter, 1.0 otherwi
 
 This document explains the calculations performed by the ThreePhaseSineWaveModel (`three_phase.py`) for three-phase waveform analysis.
 
----
+
 
 ### 1. Waveform Generation
 
@@ -468,7 +468,7 @@ Returns a placeholder value based on frequency for demonstration. Not a true har
 
 This document explains the calculations performed by the Transformer Calculator (`transformer_calculator.py`) for transformer voltage, current, impedance, and efficiency.
 
----
+
 
 ### 1. Turns Ratio
 

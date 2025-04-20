@@ -4,7 +4,7 @@
 
 This document explains the calculations performed by the Wind Turbine Calculator (`wind_turbine_calculator.py`) for wind power and energy estimation.
 
----
+
 
 ### 1. Swept Area
 

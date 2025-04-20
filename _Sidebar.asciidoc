@@ -1,6 +1,6 @@
 == Section Title
 
-.Basic
+.link:./Basic-Calculators[Basic Calculators]
 [%collapsible%open]
 ====
 . link:./ohms_law[Ohms Law]
@@ -19,7 +19,7 @@
 . link:./vr32[VR32 CL7]
 . link:./conductance_notes[Conductance Notes]
 ====
-.Protection
+.link:./Protection-Calculators[Protection Calculators]
 [%collapsible%open]
 ====
 . link:./battery[Battery]
@@ -32,7 +32,7 @@
 . link:./solkor_rf[Solkor Rf]
 . link:./CT_VT_naming[Instrument Transformer Naming]
 ====
-.Theory
+.link:./Theory-Calculators[Theory Calculators]
 [%collapsible%open]
 ====
 . link:./harmonics[Harmonics Analyzer]
@@ -42,7 +42,7 @@
 . link:./three_phase[Three Phase Analyzer]
 . link:./transformer[Transformer]
 ====
-.Renewables
+.link:./Renewables-Calculators[Renewables Calculators]
 [%collapsible%open]
 ====
 . link:./wind_turbine[Wind Turbine]

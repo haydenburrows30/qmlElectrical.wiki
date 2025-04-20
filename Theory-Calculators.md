@@ -315,9 +315,12 @@ N: \text{Motor Speed (rpm)}
 ```math
 T_{start} = T_{nom} \times M_{torque}
 ```
-
-- \( T_{start} \): Starting Torque (Nm or as a percentage of full load torque)
-- \( M_{torque} \): Starting Torque Multiplier (depends on motor type and starting method)
+```math
+T_{start}: Starting Torque (Nm or as a percentage of full load torque)
+```
+```math
+M_{torque}: Starting Torque Multiplier (depends on motor type and starting method)
+```
 
 ### 5. Estimated Temperature Rise
 
@@ -328,10 +331,15 @@ T_{start} = T_{nom} \times M_{torque}
 ```math
 \text{Temp Rise} = \text{Heat Generated} \times 0.1 \times F_{thermal} \times F_{duty}
 ```
-
-- \( t_{start} \): Starting Duration (s)
-- \( F_{thermal} \): Thermal factor (depends on motor type)
-- \( F_{duty} \): Duty cycle factor (depends on duty cycle)
+```math
+t_{start}: Starting Duration (s)
+```
+```math
+F_{thermal}: Thermal factor (depends on motor type)
+```
+```math
+F_{duty}: Duty cycle factor (depends on duty cycle)
+```
 
 ### 6. Cable Size Recommendation
 
@@ -346,10 +354,15 @@ If \( I_{FL} \leq 10 \) A, recommend "1.5 mm²" cable, etc.
 ```math
 t_{est} = t_{start} \times F_{type} \times F_{method} \times \left(1 + \frac{P}{100}\right)
 ```
-
-- \( t_{est} \): Estimated Start Duration (s)
-- \( F_{type} \): Motor type factor
-- \( F_{method} \): Starting method factor
+```math
+t_{est}: Estimated Start Duration (s)
+```
+```math
+F_{type}: Motor type factor
+```
+```math
+F_{method}: Starting method factor
+```
 
 ### 8. Starting Energy Usage
 
@@ -357,9 +370,12 @@ t_{est} = t_{start} \times F_{type} \times F_{method} \times \left(1 + \frac{P}{
 ```math
 E_{start} = \sqrt{3} \times V \times I_{start} \times PF \times \left(\frac{t_{est}}{3600}\right) \times F_{adj}
 ```
-
-- \( E_{start} \): Starting Energy (kWh)
-- \( F_{adj} \): Adjustment factor (0.6 for VFD, 0.8 for Soft Starter, 1.0 otherwise)
+```math
+E_{start}: Starting Energy (kWh)
+```
+```math
+F_{adj}: Adjustment factor (0.6 for VFD, 0.8 for Soft Starter, 1.0 otherwise)
+```
 
 ## Three-Phase Sine Wave Calculator
 
@@ -373,9 +389,15 @@ This document explains the calculations performed by the ThreePhaseSineWaveModel
 ```math
 v(t) = A \cdot \sin(2\pi f t + \theta)
 ```
-- \(A\): Amplitude (peak value)
-- \(f\): Frequency (Hz)
-- \(\theta\): Phase angle (degrees, converted to radians)
+```math
+A: Amplitude (peak value)
+```
+```math
+f: Frequency (Hz)
+```
+```math
+\theta: Phase angle (degrees, converted to radians)
+```
 
 Each phase (A, B, C) is generated with its own amplitude and phase angle.
 
@@ -454,8 +476,14 @@ This document explains the calculations performed by the Transformer Calculator 
 \text{Turns Ratio} = \frac{V_{primary}}{V_{secondary}}
 ```
 
-- \( V_{primary} \): Primary voltage (V)
-- \( V_{secondary} \): Secondary voltage (V)
+```math
+V_{primary}: Primary voltage (V)
+```
+
+```math
+V_{secondary}: Secondary voltage (V)
+```
+
 
 ### 2. Corrected Ratio (Vector Group)
 
@@ -472,9 +500,12 @@ This document explains the calculations performed by the Transformer Calculator 
 ```math
 I = \frac{S}{\sqrt{3} \times V}
 ```
-
-- \( S \): Apparent power (VA)
-- \( V \): Line-to-line voltage (V)
+```math
+S: Apparent power (VA)
+```
+```math
+V: Line-to-line voltage (V)
+```
 
 ## 4. Vector Group Current Correction
 
@@ -489,10 +520,15 @@ Z\% = \sqrt{R\%^2 + X\%^2}
 ```math
 X\% = \sqrt{Z\%^2 - R\%^2}
 ```
-
-- \( Z\% \): Impedance percent
-- \( R\% \): Resistance percent
-- \( X\% \): Reactance percent
+```math
+Z\%: Impedance percent
+```
+```math
+R\%: Resistance percent
+```
+```math
+X\%: Reactance percent
+```
 
 ### 6. Short Circuit Power
 

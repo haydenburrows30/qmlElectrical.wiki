@@ -1,11 +1,19 @@
 Protection Calculators
 
-. link:./battery[Battery]
-. link:./earthing[Earthing]
-. link:./discrimination[Protection Discrimination]
-. link:./fault_current[Fault Current]
-. link:./overcurrent[Overcurrent]
-. link:./protection_relay[Protection Relay]
-. link:./instrument_tx[Instrument Transformers]
-. link:./solkor_rf[Solkor Rf]
-. link:./CT_VT_naming[Instrument Transformer Naming]
+[Battery](battery)
+
+[Earthing](earthing)
+
+[Protection Discrimination](discrimination)
+
+[Fault Current](fault_current)
+
+[Overcurrent](overcurrent)
+
+[Protection Relay](protection_relay)
+
+[Instrument Transformers](instrument_tx)
+
+[Solkor Rf](solkor_rf)
+
+[Instrument Transformer Naming](CT_VT_naming)

@@ -1,3 +1,3 @@
 Renewables
 
-. link:./wind_turbine[Wind Turbine]
+[Wind Turbine](wind_turbine)

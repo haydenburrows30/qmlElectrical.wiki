@@ -29,9 +29,9 @@ This document explains the calculations performed by the Cable Ampacity Calculat
 ### 5. Total Derated Ampacity
 
 **Formula:**  
-\[
+```math
 I_{\text{derated}} = I_{\text{base}} \times f_{\text{temp}} \times f_{\text{group}} \times f_{\text{install}}
-\]
+```
 - \(I_{\text{base}}\): Base ampacity (A)
 - \(f_{\text{temp}}\): Ambient temperature correction factor
 - \(f_{\text{group}}\): Grouping correction factor
@@ -40,9 +40,9 @@ I_{\text{derated}} = I_{\text{base}} \times f_{\text{temp}} \times f_{\text{grou
 ### 6. Voltage Drop (per 100m)
 
 **Formula:**  
-\[
+```math
 \Delta V = I \times (R \cos\phi + X \sin\phi)
-\]
+```
 - \(I\): Derated ampacity (A)
 - \(R\): Resistance per km (Ω/km)
 - \(X\): Reactance per km (Ω/km)
@@ -55,9 +55,9 @@ I_{\text{derated}} = I_{\text{base}} \times f_{\text{temp}} \times f_{\text{grou
   - Copper: 4.5
   - Aluminum: 3.0
 - Finds the smallest cable size where:
-  \[
+  ```math
   \text{size} \geq \frac{I_{\text{derated}}}{\text{economic current density}}
-  \]
+  ```
 
 ### 8. Recommended Size
 
@@ -72,9 +72,9 @@ This document explains the calculation performed by the Cable Charging Calculato
 ### 1. Charging Current Formula
 
 **Formula:**  
-\[
+```math
 I_c = 2\pi f C V L \times 10^{-6}
-\]
+```
 
 - \(I_c\): Charging current (A)
 - \(f\): Frequency (Hz)
@@ -99,90 +99,96 @@ This document explains the calculations performed by the Transformer Line Calcul
 ### 1. Transformer Impedance
 
 - **Per-unit impedance:**  
-  \[
+  ```math
   z_{pu} = \frac{Z\%}{100}
-  \]
+  ```
 - **Base impedance:**  
-  \[
+  ```math
   Z_{base} = \frac{V^2}{S}
-  \]
+  ```
   - \(V\): transformer voltage (V)
   - \(S\): transformer rating (VA)
 - **Actual impedance:**  
-  \[
+  ```math
   Z = z_{pu} \times Z_{base}
-  \]
+  ```
 - **R/X split:**  
-  \[
+  ```math
   R = Z \cos(\arctan(X/R)), \quad X = Z \sin(\arctan(X/R))
-  \]
+  ```
 
 ### 2. Line Impedance
 
-\[
+```math
 Z_{line} = R_{line} \cdot L + j X_{line} \cdot L
-\]
+```
 - \(R_{line}\), \(X_{line}\): resistance/reactance per km
 - \(L\): line length (km)
 
 ### 3. Sequence Impedances
 
-- \(Z_1 = Z_{tx} + Z_{line}\)
-- \(Z_2 = Z_1\)
-- \(Z_0 = 0.85 Z_{tx} + 3 Z_{line}\)
+- ```math
+  Z_1 = Z_{tx} + Z_{line}
+  ```
+- ```math
+  Z_2 = Z_1
+  ```
+- ```math
+  Z_0 = 0.85 Z_{tx} + 3 Z_{line}
+  ```
 
 ### 4. Fault Currents
 
 - **Three-phase:**  
-  \[
+  ```math
   I_{3\phi} = \frac{V_{LL}}{\sqrt{3} |Z_1|}
-  \]
+  ```
 - **Single-line-to-ground:**  
-  \[
+  ```math
   I_{SLG} = \frac{3 V_{LN}}{|Z_1 + Z_2 + Z_0|}
-  \]
+  ```
 - **Ground fault (delta primary):**  
   Uses NGR referred to HV and zero-sequence path.
 
 - **LV side:**  
-  \[
+  ```math
   I_{fault,LV} = \frac{V_{LL,LV}}{\sqrt{3} |Z_{tx,LV}|}
-  \]
+  ```
 
 ### 5. Voltage Drop
 
 - **Complex calculation:**  
-  \[
+  ```math
   V_{drop} = I_{load} \cdot Z_{total}
-  \]
-  \[
+  ```
+  ```math
   V_{recv} = V_{send} - V_{drop}
-  \]
-  \[
+  ```
+  ```math
   \% \text{Drop} = (1 - |V_{recv}|/|V_{send}|) \times 100
-  \]
+  ```
 
 ### 6. Voltage Regulator
 
 - **Tap position:**  
-  \[
+  ```math
   \text{Tap} = \text{round}\left(\frac{\text{required boost (\%)}}{\text{step size (\%)}}\right)
-  \]
+  ```
 - **Regulated voltage:**  
-  \[
+  ```math
   V_{reg} = V_{unreg} \times \left(1 + \frac{\text{actual boost (\%)}}{100}\right)
-  \]
+  ```
 
 ### 7. Protection Settings
 
 - **Relay pickup:**  
-  \[
+  ```math
   I_{pickup} = 1.25 \times \text{FLC}
-  \]
+  ```
 - **Trip time (IEC curve):**  
-  \[
+  ```math
   t = \frac{a \cdot \text{TDS}}{(I/I_{pickup})^b - 1}
-  \]
+  ```
 - **CT ratio:**  
   Next standard size above pickup.
 
@@ -199,9 +205,9 @@ Z_{line} = R_{line} \cdot L + j X_{line} \cdot L
 ### 10. Harmonic Limits
 
 - **Harmonic current limits:**  
-  \[
+  ```math
   I_{harmonic,n} = \frac{\text{limit (\%)} \times \text{FLC}}{100}
-  \]
+  ```
 
 ## Transmission Line Calculator
 
@@ -212,9 +218,9 @@ This document explains the calculations performed by the Transmission Line Calcu
 ### 1. Skin Effect
 
 **Formula:**  
-\[
+```math
 R_{ac} = R_{dc} \times \left[1 + 0.00477 \sqrt{f} \times (1 + 0.00403 (T - 20))\right]
-\]
+```
 - \(R_{dc}\): DC resistance (Ω/km)
 - \(f\): Frequency (Hz)
 - \(T\): Conductor temperature (°C)
@@ -226,12 +232,12 @@ R_{ac} = R_{dc} \times \left[1 + 0.00477 \sqrt{f} \times (1 + 0.00403 (T - 20))\
 ### 3. Earth Return Impedance (Carson's Equations)
 
 **Formulas:**  
-\[
+```math
 D_e = 658.5 \sqrt{\frac{\rho_{earth}}{f}}
-\]
-\[
+```
+```math
 Z_e = 4\pi f \times 10^{-4} + j \left[4\pi f \times 10^{-4} \ln\left(\frac{D_e}{\text{GMR}_{bundle}}\right)\right]
-\]
+```
 - \(\rho_{earth}\): Earth resistivity (Ω·m)
 - \(f\): Frequency (Hz)
 - \(\text{GMR}_{bundle}\): Bundle geometric mean radius (m)
@@ -239,32 +245,32 @@ Z_e = 4\pi f \times 10^{-4} + j \left[4\pi f \times 10^{-4} \ln\left(\frac{D_e}{
 ### 4. Primary Parameters
 
 **Series Impedance:**  
-\[
+```math
 Z = R_{ac} + j\omega L
-\]
+```
 - \(L\): Inductance (mH/km, converted to H/km)
 
 **Shunt Admittance:**  
-\[
+```math
 Y = G + j\omega C
-\]
+```
 - \(C\): Capacitance (μF/km, converted to F/km)
 - \(G\): Conductance (S/km)
 
 ### 5. Characteristic Impedance
 
 **Formula:**  
-\[
+```math
 Z_c = \sqrt{\frac{Z}{Y}}
-\]
+```
 - Uses complex arithmetic and alternative calculation for numerical stability.
 
 ### 6. Surge Impedance Loading (SIL)
 
 **Formula:**  
-\[
+```math
 \text{SIL} = \frac{V^2}{|Z_c|}
-\]
+```
 - \(V\): Nominal voltage (kV)
 - \(Z_c\): Characteristic impedance (Ω)
 - Result in MW.
@@ -272,26 +278,26 @@ Z_c = \sqrt{\frac{Z}{Y}}
 ### 7. Propagation Constant
 
 **Formula:**  
-\[
+```math
 \gamma = \sqrt{Z Y}
-\]
-\[
+```
+```math
 \alpha = \Re(\gamma),\quad \beta = \Im(\gamma)
-\]
+```
 
 ### 8. ABCD Parameters
 
 For a line of length \(l\):
 
-\[
+```math
 A = D = \cosh(\gamma l)
-\]
-\[
+```
+```math
 B = Z_c \sinh(\gamma l)
-\]
-\[
+```
+```math
 C = \frac{\sinh(\gamma l)}{Z_c}
-\]
+```
 
 - Uses alternative calculation for very long lines to avoid overflow.
 
@@ -304,46 +310,46 @@ This document explains the calculations performed by the Voltage Drop Calculator
 ### 1. Resistance and Reactance
 
 **Formulas:**  
-\[
+```math
 R_{\text{per meter}} = \frac{\rho}{A}
-\]
+```
 - \(\rho\): Resistivity (Ω·mm²/m), 0.0168 for copper, 0.0278 for aluminum
 - \(A\): Cross-sectional area (mm²)
 
-\[
+```math
 X_{\text{per meter}} = 0.0001
-\]
+```
 - Fixed value for reactance (Ω/m)
 
 ### 2. Total Resistance and Reactance
 
-\[
+```math
 R_{\text{total}} = R_{\text{per meter}} \times L
-\]
-\[
+```
+```math
 X_{\text{total}} = X_{\text{per meter}} \times L
-\]
+```
 - \(L\): Cable length (m)
 
 ### 3. Voltage Drop Calculation
 
 - **Single-phase:**  
-  \[
+  ```math
   \Delta V = 2 \cdot I \cdot (R_{\text{total}} \cos\phi + X_{\text{total}} \sin\phi)
-  \]
+  ```
 - **Three-phase:**  
-  \[
+  ```math
   \Delta V = \sqrt{3} \cdot I \cdot (R_{\text{total}} \cos\phi + X_{\text{total}} \sin\phi)
-  \]
+  ```
 - \(I\): Load current (A)
 - \(\cos\phi = 0.9\) (power factor)
 - \(\sin\phi = \sqrt{1 - 0.9^2}\)
 
 ### 4. Drop Percentage
 
-\[
+```math
 \text{Drop \%} = \frac{\Delta V}{V_{\text{system}}} \times 100
-\]
+```
 - \(V_{\text{system}}\): System voltage (V)
 
 [VR32 CL7](vr32)
@@ -357,43 +363,43 @@ This document explains the calculations performed by the VR32 CL-7 Calculator (`
 ### 1. Total Length
 
 **Formula:**  
-\[
+```math
 \text{Total Length (km)} = \text{Cable Length (km)} + \text{Load Distance (km)}
-\]
+```
 
 ### 2. Total Resistance and Reactance
 
 **Formulas:**  
-\[
+```math
 R_{\text{total}} = R_{\text{per km}} \times \text{Total Length (km)}
-\]
-\[
+```
+```math
 X_{\text{total}} = X_{\text{per km}} \times \text{Total Length (km)}
-\]
+```
 
 ### 3. Adjustment for Generation Capacity
 
 - The resistance and reactance are adjusted to account for the effect of generation capacity (in MW):
 
-\[
+```math
 \text{Power Factor} = \frac{\text{Generation Capacity (kW)}}{1000}
-\]
-\[
+```
+```math
 R_{\text{adj}} = R_{\text{total}} \times (1 + 0.05 \times \text{Power Factor})
-\]
-\[
+```
+```math
 X_{\text{adj}} = X_{\text{total}} \times (1 + 0.08 \times \text{Power Factor})
-\]
+```
 
 ### 4. Impedance and Angle
 
 **Formulas:**  
-\[
+```math
 Z = \sqrt{R_{\text{adj}}^2 + X_{\text{adj}}^2}
-\]
-\[
+```
+```math
 \theta = \arctan\left(\frac{X_{\text{adj}}}{R_{\text{adj}}}\right) \times \frac{180}{\pi}
-\]
+```
 
 ### 5. Results Table
 
@@ -415,9 +421,9 @@ The **conductance parameter** has a significant impact on the characteristic imp
 
 In transmission line theory, the characteristic impedance ($Z_0$) is calculated as:
 
-$$
+```math
 Z_0 = \sqrt{\frac{Z}{Y}}
-$$
+```
 
 Where:
 

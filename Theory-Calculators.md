@@ -52,7 +52,7 @@ $$
 ```
 $$
 \begin{align}
-\mbox{Average (rectified)} & = \text{Mean of the absolute value of the waveform} \\a
+\mbox{Average (rectified)} & = \text{Mean of the absolute value of the waveform} \\
 \end{align}
 $$
 

@@ -1,49 +1,8 @@
 == Section Title
 
 .link:./Basic-Calculators[Basic Calculators]
-[%collapsible%open]
-====
-. link:./ohms_law[Ohms Law]
-. link:./base_impedance[Base Impedance]
-. link:./per_unit_impedance[Per Unit Impedance]
-. link:./voltage_divider[Voltage Divider]
-====
 .link:./Cable-Calculators[Cable Calculators]
-[%collapsible%open]
-====
-. link:./cable_amps[Cable Current]
-. link:./cable_charging[Cable Charging]
-. link:./transformer_line[Transformer Line]
-. link:./transmission_line[Transmission Line]
-. link:./voltage_drop[Voltage Drop]
-. link:./vr32[VR32 CL7]
-. link:./conductance_notes[Conductance Notes]
-====
 .link:./Protection-Calculators[Protection Calculators]
-[%collapsible%open]
-====
-. link:./battery[Battery]
-. link:./earthing[Earthing]
-. link:./discrimination[Protection Discrimination]
-. link:./fault_current[Fault Current]
-. link:./overcurrent[Overcurrent]
-. link:./protection_relay[Protection Relay]
-. link:./instrument_tx[Instrument Transformers]
-. link:./solkor_rf[Solkor Rf]
-. link:./CT_VT_naming[Instrument Transformer Naming]
-====
 .link:./Theory-Calculators[Theory Calculators]
-[%collapsible%open]
-====
-. link:./harmonics[Harmonics Analyzer]
-. link:./RLC[RLC]
-. link:./machine[Electric Machines]
-. link:./motor[Motor Starting]
-. link:./three_phase[Three Phase Analyzer]
-. link:./transformer[Transformer]
-====
 .link:./Renewables-Calculators[Renewables Calculators]
-[%collapsible%open]
-====
-. link:./wind_turbine[Wind Turbine]
-====
+.link:./wind_turbine[Wind Turbine]

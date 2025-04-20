@@ -1,11 +1,9 @@
 == Section Title
 
-. link:.subitem1[Home]
-
 .Basic
 [%collapsible]
 ====
-. link:./subitem1[Subitem 1]
+. link:./ohms_law[Ohms Law]
 . link:./subitem2[Subitem 2]
 ====
 .Cable

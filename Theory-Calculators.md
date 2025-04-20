@@ -536,8 +536,12 @@ X\%: Reactance percent
 ```math
 S_{sc} = \frac{S_{rated} \times 100}{Z\%}
 ```
-- \( S_{sc} \): Short circuit power (MVA)
-- \( S_{rated} \): Rated apparent power (kVA)
+```math
+S_{sc}: Short circuit power (MVA)
+```
+```math
+{rated}: Rated apparent power (kVA)
+```
 
 ### 7. Voltage Drop
 
@@ -545,7 +549,9 @@ S_{sc} = \frac{S_{rated} \times 100}{Z\%}
 ```math
 \text{VD}\% = R\% \times \cos\phi + X\% \times \sin\phi
 ```
-- \(\cos\phi\) is typically assumed as 0.8.
+```math
+\cos\phi is typically assumed as 0.8.
+```
 
 ### 8. Copper Losses
 

@@ -347,7 +347,7 @@ $\sin \phi = \sqrt{1 - 0.9^2}$
 $V_{\text{system}}: \text{System voltage (V) }$
 
 
-# VR32 CL-7 Calculator: Calculation Documentation
+## VR32 CL-7 Calculator
 
 This document explains the calculations performed by the VR32 CL-7 Calculator (`vr32_cl7_calculator.py`) for determining cable resistance, reactance, and impedance for a voltage regulator application.
 

@@ -265,6 +265,7 @@ P: \text{Motor Power (kW)}
 ```
 ```math
 V: \text{Voltage (V)}
+```
 ```math
 \eta: \text{Efficiency (decimal, e.g. 0.9)}
 ```

@@ -296,11 +296,18 @@ M_{start}: \text{Starting Current Multiplier (depends on motor type and starting
 ```math
 T_{nom} = \frac{9550 \times P}{N}
 ```
-
-- \( T_{nom} \): Nominal Torque (Nm)
-- \( P \): Motor Power (kW)
-- \( N \): Motor Speed (rpm)
-- 9550: Conversion constant for kW and rpm to Nm
+```math
+T_{nom}: \text{Nominal Torque (Nm)}
+```
+```math
+P: \text{Motor Power (kW)}
+```
+```math
+N: \text{Motor Speed (rpm)}
+```
+```math
+\text{Conversion constant : 9550: for kW and rpm to Nm}
+```
 
 ### 4. Starting Torque
 

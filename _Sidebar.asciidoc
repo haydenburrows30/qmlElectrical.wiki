@@ -1,15 +1,15 @@
 == Section Title
 
 .Basic
-[%collapsible]
+[%collapsible%open]
 ====
 . link:./ohms_law[Ohms Law]
 . link:./base_impedance[Base Impedance]
 . link:./per_unit_impedance[Per Unit Impedance]
 . link:./voltage_divider[Voltage Divider]
 ====
-.Cable
-[%collapsible]
+.link:./Cable-Calculators[Cable Calculators]
+[%collapsible%open]
 ====
 . link:./cable_amps[Cable Current]
 . link:./cable_charging[Cable Charging]
@@ -20,7 +20,7 @@
 . link:./conductance_notes[Conductance Notes]
 ====
 .Protection
-[%collapsible]
+[%collapsible%open]
 ====
 . link:./battery[Battery]
 . link:./earthing[Earthing]
@@ -33,7 +33,7 @@
 . link:./CT_VT_naming[Instrument Transformer Naming]
 ====
 .Theory
-[%collapsible]
+[%collapsible%open]
 ====
 . link:./harmonics[Harmonics Analyzer]
 . link:./RLC[RLC]
@@ -43,7 +43,7 @@
 . link:./transformer[Transformer]
 ====
 .Renewables
-[%collapsible]
+[%collapsible%open]
 ====
 . link:./wind_turbine[Wind Turbine]
 ====

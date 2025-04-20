@@ -1,11 +1,15 @@
 == Section Title
-.Main 1
+
+. link:.subitem1[Home]
+
+
+.Cable
 [%collapsible]
 ====
 . link:./subitem1[Subitem 1]
 . link:./subitem2[Subitem 2]
 ====
-.Main 2
+.Protection
 [%collapsible]
 ====
 . link:./subitem3[Subitem 3]

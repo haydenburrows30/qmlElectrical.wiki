@@ -557,3 +557,73 @@ This document explains the logic and calculations performed by the Transformer N
     - metering/protection/combined: Application  
     - indoor/outdoor: Installation  
     - 50Hz: Frequency
+
+## Delta Transformer Calculator
+
+This document explains the calculations performed by the Delta Transformer Calculator (`delta_transformer.py`) for open delta protection transformer resistor sizing.
+
+### 1. Required Resistor Value
+
+The required resistor value for open delta protection is calculated as:
+
+```math
+R = \frac{3 \sqrt{3} \left(\frac{U_s}{3}\right)^2}{P_e}
+```
+
+Where:
+- \( U_s \): Secondary voltage (V)
+- \( P_e \): Power rating of the secondary winding (VA)
+
+### 2. Required Wattage Rating
+
+The required wattage rating for the resistor is:
+
+```math
+W = \frac{\left(3 \frac{U_s}{3}\right)^2}{R}
+```
+
+Where:
+- \( R \): Calculated resistor value (Ω)
+
+## REF/RGF Calculator
+
+This document explains the calculations performed by the REF (Restricted Earth Fault) and RGF (Restricted Ground Fault) Calculator (`ref_rgf_calculator.py`) for transformer protection settings.
+
+
+### 1. Load Current Calculation
+
+The transformer load current (\( I_{load} \)) is calculated as:
+
+```math
+I_{load} = \frac{\text{Transformer MVA} \times 1{,}000{,}000}{\sqrt{3} \times V_{LV} \times 1{,}000}
+```
+
+Where:
+- \( V_{LV} \): Low voltage side transformer voltage (V)
+
+### 2. Fault Current Calculation
+
+The transformer fault current (\( I_{fault} \)) is calculated as:
+
+```math
+I_{fault} = \frac{\text{Transformer MVA} \times 1{,}000{,}000}{\sqrt{3} \times V_{LV} \times 1{,}000 \times \left(\frac{Z}{100}\right)}
+```
+
+Where:
+- \( Z \): Transformer impedance (%)
+
+### 3. Fault Point Current
+
+The fault current at a specific fault point percentage (\( I_{fp} \)) is:
+
+```math
+I_{fp} = I_{fault} \times \frac{\text{Fault Point (\%)}}{100}
+```
+
+### 4. Ground Differential Pickup Setting
+
+The ground differential pickup current (\( I_{pickup} \)) is:
+
+```math
+I_{pickup} = \frac{I_{fp}}{\text{Phase CT Ratio}}
+```

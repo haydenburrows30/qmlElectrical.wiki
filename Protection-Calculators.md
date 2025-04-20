@@ -9,9 +9,9 @@ This document explains the calculations performed by the Battery Calculator (`ba
 ### 1. Current Draw
 
 **Formula:**  
-\[
+```math
 I = \frac{P}{V}
-\]
+```
 - \(I\): Current draw (A)
 - \(P\): Load (W)
 - \(V\): System voltage (V)
@@ -19,9 +19,9 @@ I = \frac{P}{V}
 ### 2. Required Capacity
 
 **Formula:**  
-\[
+```math
 \text{Required Capacity (Ah)} = I \times t \times \frac{100}{\text{DoD}}
-\]
+```
 - \(I\): Current draw (A)
 - \(t\): Backup time (hours)
 - \(\text{DoD}\): Depth of discharge (%)
@@ -29,9 +29,9 @@ I = \frac{P}{V}
 ### 3. Recommended Capacity
 
 **Formula:**  
-\[
+```math
 \text{Recommended Capacity (Ah)} = \text{Required Capacity} \times \text{Safety Factor}
-\]
+```
 - Safety factor depends on battery type:
   - Lead Acid: 1.25
   - Lithium Ion: 1.1
@@ -40,9 +40,9 @@ I = \frac{P}{V}
 ### 4. Energy Storage
 
 **Formula:**  
-\[
+```math
 \text{Energy Storage (kWh)} = \frac{\text{Recommended Capacity} \times V}{1000}
-\]
+```
 - Converts amp-hours and voltage to kilowatt-hours.
 
 ## Earthing Calculator
@@ -54,9 +54,9 @@ This document explains the calculations performed by the Earthing Calculator (`e
 ### 1. Grid Resistance
 
 **Formula:**  
-\[
+```math
 R_g = \frac{\rho}{\pi L_{\text{total}}} \left[ \ln\left(\frac{2 L_{\text{total}}}{\sqrt{0.5 d}}\right) + \frac{A}{L_{\text{total}}^2} - 1 \right]
-\]
+```
 - \(\rho\): Soil resistivity (Ω·m)
 - \(L_{\text{total}}\): Total length (perimeter + rods) (m)
 - \(d\): Grid depth (m)
@@ -65,48 +65,48 @@ R_g = \frac{\rho}{\pi L_{\text{total}}} \left[ \ln\left(\frac{2 L_{\text{total}}
 ### 2. Rod Contribution
 
 **Formula:**  
-\[
+```math
 R_{\text{rod}} = \frac{\rho}{2\pi l N} \left[ 1 + 0.8 \frac{l}{\sqrt{A}} \right]
-\]
+```
 - \(l\): Rod length (m)
 - \(N\): Number of rods
 
 **Combined Resistance:**  
-\[
+```math
 R_{\text{total}} = \frac{R_g \cdot R_{\text{rod}}}{R_g + R_{\text{rod}} \cdot \text{mutual\_factor}}
-\]
+```
 - Mutual factor ≈ 0.7 (accounts for mutual coupling)
 
 ### 3. Ground Potential Rise
 
 **Formula:**  
-\[
+```math
 V_{\text{rise}} = I_{\text{fault}} \cdot R_{\text{total}}
-\]
+```
 - \(I_{\text{fault}}\): Fault current (A)
 
 ### 4. Touch and Step Voltage
 
 **Formulas:**  
-\[
+```math
 V_{\text{touch}} = 0.75 \cdot V_{\text{rise}}
-\]
-\[
+```
+```math
 V_{\text{step}} = 0.4 \cdot V_{\text{rise}}
-\]
+```
 
 ### 5. Conductor Sizing
 
 **IEEE 80 Thermal Equation for Copper:**  
-\[
+```math
 A_{\text{kcmil}} = \frac{I_{\text{fault}} \cdot \sqrt{t \cdot 0.0954}}{7.06}
-\]
+```
 - \(t\): Fault duration (s)
 
 **Conversion to mm²:**  
-\[
+```math
 A_{\text{mm}^2} = A_{\text{kcmil}} \cdot 0.5067
-\]
+```
 
 ## Discrimination Analyzer
 
@@ -117,9 +117,9 @@ This document explains the calculations performed by the Discrimination Analyzer
 ### 1. Relay Curve Equations
 
 **Formula:**  
-\[
+```math
 t = \frac{a \cdot \text{TDS}}{(I/I_{\text{pickup}})^b - 1}
-\]
+```
 - \(t\): Operating time (s)
 - \(a, b\): Curve constants (per IEC/IEEE standard)
 - \(\text{TDS}\): Time Dial Setting
@@ -138,9 +138,9 @@ Curve constants are defined for each curve type (IEC Standard Inverse, Very Inve
 ### 3. Discrimination Margin
 
 **Formula:**  
-\[
+```math
 \text{Margin} = t_{\text{backup}} - t_{\text{primary}}
-\]
+```
 - Calculated for each pair of relays at each fault level.
 - The system checks if the margin meets the minimum required value (default 0.3s).
 
@@ -153,72 +153,72 @@ This document explains the calculations performed by the Fault Current Calculato
 ### 1. Per-Unit Impedance Calculations
 
 - **System Impedance (pu):**  
-  \[
+  ```math
   Z_{sys,pu} = \frac{S_{base}}{S_{sys}}
-  \]
+  ```
 - **Transformer Impedance (pu):**  
-  \[
+  ```math
   Z_{tx,pu} = \frac{Z_{tx}[\%]}{100}
-  \]
+  ```
 - **Cable Impedance (ohms):**  
-  \[
+  ```math
   R_{cable} = r \cdot l,\quad X_{cable} = x \cdot l
-  \]
+  ```
 - **Cable Impedance (pu):**  
-  \[
+  ```math
   R_{cable,pu} = \frac{R_{cable}}{Z_{base}},\quad X_{cable,pu} = \frac{X_{cable}}{Z_{base}}
-  \]
+  ```
 - **Base Impedance:**  
-  \[
+  ```math
   Z_{base} = \frac{(V_{base} \times 1000)^2}{S_{base} \times 10^6}
-  \]
+  ```
 
 ### 2. Splitting R/X Components
 
 - **For any impedance \(Z_{pu}\) and X/R ratio:**  
-  \[
+  ```math
   X = Z_{pu} \cdot \frac{X/R}{\sqrt{1 + (X/R)^2}}
-  \]
-  \[
+  ```
+  ```math
   R = \frac{Z_{pu}}{\sqrt{1 + (X/R)^2}}
-  \]
+  ```
 
 ### 3. Motor Contribution
 
 - **Motor Impedance (pu):**  
-  \[
+  ```math
   Z_{motor,pu} = \frac{1}{(\frac{S_{motor}}{S_{base}} \cdot \text{factor})}
-  \]
+  ```
 - **Parallel Combination:**  
-  \[
+  ```math
   Z_{total} = \frac{Z_{circuit} \cdot Z_{motor}}{Z_{circuit} + Z_{motor}}
-  \]
+  ```
 
 ### 4. Total Impedance and X/R Ratio
 
 - **Total Impedance (pu):**  
-  \[
+  ```math
   Z_{total,pu} = \sqrt{R_{total,pu}^2 + X_{total,pu}^2}
-  \]
+  ```
 - **Effective X/R Ratio:**  
-  \[
+  ```math
   X/R = \frac{X_{total,pu}}{R_{total,pu}}
-  \]
+  ```
 
 ### 5. Fault Current Calculations
 
 - **Base Current:**  
-  \[
+  ```math
   I_{base} = \frac{S_{base} \times 1000}{\sqrt{3} \times V_{base}}
-  \]
+  ```
 - **Fault Current (pu):**  
-  \[
+  ```math
   I_{fault,pu} = \frac{1}{Z_{total,pu}}
-  \]
+  ```
 - **Fault Current (kA):**  
-  \[
+  ```math
   I_{fault} = I_{fault,pu} \times I_{base}
-  \]
+  ```
 - **Fault Type Factors:**  
   - 3-Phase: 1.0  
   - Line-Line: \( \sqrt{3}/2 \)  
@@ -228,35 +228,35 @@ This document explains the calculations performed by the Fault Current Calculato
 ### 6. Peak Fault Current (IEC 60909)
 
 - **Kappa Factor:**  
-  \[
+  ```math
   \kappa = 1.02 + 0.98 e^{-3/XR}
-  \]
+  ```
 - **Peak Current:**  
-  \[
+  ```math
   I_{peak} = I_{fault} \cdot \sqrt{2} \cdot \kappa
-  \]
+  ```
 
 ### 7. Breaking Current
 
 - **DC Decay Factor:**  
-  \[
+  ```math
   \text{DC factor} = e^{-2\pi f t_{breaking}/XR}
-  \]
+  ```
 - **Breaking Current:**  
-  \[
+  ```math
   I_{breaking} = I_{fault} \cdot \sqrt{1 + 2 \cdot \text{DC factor}}
-  \]
+  ```
 
 ### 8. Thermal Current
 
 - **Thermal Factor:**  
-  \[
+  ```math
   m = \frac{1}{1 + XR} \left(1 - e^{-2 t / XR}\right)
-  \]
+  ```
 - **Thermal Current:**  
-  \[
+  ```math
   I_{thermal} = I_{fault} \cdot \sqrt{m + 1}
-  \]
+  ```
 
 ## Overcurrent Protection Calculator
 
@@ -267,9 +267,9 @@ This document explains the calculations performed by the Overcurrent Protection 
 ### 1. Cable Impedance
 
 - **Resistance:**  
-  \[
+  ```math
   R_{dc} = \frac{\rho \times 1000}{A}
-  \]
+  ```
   - \(\rho\): Resistivity (Ω·mm²/m), \(A\): Cross-section (mm²)
   - AC resistance: \(R_{ac} = R_{dc} \times 1.02\)
 
@@ -278,45 +278,45 @@ This document explains the calculations performed by the Overcurrent Protection 
   - PVC/other: \(X = 0.1 \times \sqrt{\rho_{soil}/100}\)
 
 - **Total Impedance:**  
-  \[
+  ```math
   Z = \sqrt{(R_{ac} \cdot L)^2 + (X \cdot L)^2}
-  \]
+  ```
   - \(L\): Cable length (km)
 
 ### 2. Ampacity (Max Load Current)
 
 - Uses base ampacity table for cable size.
 - Applies installation and temperature correction factors:
-  \[
+  ```math
   I_{max} = I_{base} \times \frac{f_{install}}{1 + 0.004(T_{amb} - 20)}
-  \]
+  ```
 
 ### 3. Fault Current Calculations
 
 - **Base Impedance:**  
-  \[
+  ```math
   Z_{base} = \frac{V_{base}^2}{S_{base}}
-  \]
+  ```
   - \(V_{base}\): kV, \(S_{base}\): MVA
 
 - **System Impedance:**  
   \(Z_{sys} = Z_{base}\), split into \(R\) and \(X\) using X/R = 10.
 
 - **Transformer Impedance:**  
-  \[
+  ```math
   Z_{tx} = \frac{Z\%}{100} \cdot \frac{V_{base}^2}{S_{tx}}
-  \]
+  ```
   - Split into \(R\) and \(X\) using X/R.
 
 - **Total Impedance:**  
-  \[
+  ```math
   Z_{total} = \sqrt{(R_{sys} + R_{tx} + 0.1Z_{cable})^2 + (X_{sys} + X_{tx} + 0.995Z_{cable})^2}
-  \]
+  ```
 
 - **Fault Currents:**  
-  \[
+  ```math
   I_{fault,3ph} = \frac{I_{base}}{Z_{total}/Z_{base}}
-  \]
+  ```
   - Phase-phase: \(I_{fault,2ph} = I_{fault,3ph} \times 0.866\)
   - Earth fault: depends on transformer vector group and earthing system.
 
@@ -338,9 +338,9 @@ This document explains the calculations performed by the Protection Relay Calcul
 ### 1. Relay Operating Time (IEC Curves)
 
 **Formula:**  
-\[
+```math
 t = \frac{a \cdot \text{TDS}}{(M^b - 1)}
-\]
+```
 - \(t\): Operating time (s)
 - \(a, b\): Curve constants (per IEC standard)
 - \(\text{TDS}\): Time Dial Setting
@@ -361,30 +361,30 @@ Curve constants for each curve type:
 
 - For some device types, curve points are loaded from a database.
 - Actual current is calculated as:  
-  \[
+  ```math
   I = \text{current multiplier} \times \text{rating}
-  \]
+  ```
 
 ### 4. Fault Current Calculation (Cable)
 
 - **Cable Resistance:**  
-  \[
+  ```math
   R_{cable} = r_{per\,m} \times \text{length} \times 2
-  \]
+  ```
 - **Cable Reactance:**  
-  \[
+  ```math
   X_{cable} = x_{per\,m} \times \text{length} \times 2
-  \]
+  ```
 - **Source Impedance:**  
   Typical values: \(R_{source} = 0.03\,\Omega\), \(X_{source} = 0.04\,\Omega\)
 - **Total Impedance:**  
-  \[
+  ```math
   Z_{total} = \sqrt{(R_{cable} + R_{source})^2 + (X_{cable} + X_{source})^2}
-  \]
+  ```
 - **Fault Current:**  
-  \[
+  ```math
   I_{fault} = \frac{V}{Z_{total}}
-  \]
+  ```
 
 ## Instrument Transformer Calculator: Calculation Documentation
 
@@ -395,59 +395,59 @@ This document explains the calculations performed by the Instrument Transformer 
 ### 1. CT Ratio
 
 **Formula:**  
-\[
+```math
 \text{CT Ratio} = \frac{I_{primary}}{I_{secondary}}
-\]
+```
 
 ### 2. Knee Point Voltage
 
 - **Measurement CTs:**  
-  \[
+  ```math
   V_{knee} = 2.0 \times I_{sec} \times \sqrt{S_{burden}} \times \text{accuracy factor} \times \text{voltage factor}
-  \]
+  ```
 
 - **Protection CTs:**  
-  \[
+  ```math
   V_{knee} = 3.0 \times I_{sec} \times \sqrt{S_{burden}} \times \text{accuracy factor} \times \text{voltage factor}
-  \]
+  ```
   - For high voltage or high ratio CTs, the voltage factor is increased.
 
 ### 3. Minimum Accuracy Burden
 
 **Formula:**  
-\[
+```math
 S_{min} = \frac{V_{knee}}{20 \times I_{sec}}
-\]
+```
 
 ### 4. ALF (Accuracy Limit Factor) and Maximum Fault Current
 
 - **Extracted from protection class (e.g., "5P20" → ALF = 20):**
-\[
+```math
 I_{fault,max} = I_{primary} \times ALF
-\]
+```
 
 ### 5. Temperature Effect
 
 **Formula:**  
-\[
+```math
 \text{Temperature Effect} = |\Delta T| \times \text{temp coefficient} \times 100
-\]
+```
 - Where temp coefficient is typically 0.004 (0.4% per °C).
 
 ### 6. Error Margin
 
 **Formula:**  
-\[
+```math
 \text{Error Margin} = \text{base error} + (1 - PF) \times \text{base error} \times 0.5 + \text{temperature effect} \times 0.5
-\]
+```
 - Base error is taken from the accuracy class.
 
 ### 7. Saturation Factor
 
 **Formula:**  
-\[
+```math
 \text{Saturation Factor} = \frac{I_{sec} \times \sqrt{S_{burden}}}{V_{knee}}
-\]
+```
 
 ### 8. Saturation Curve
 
@@ -464,17 +464,17 @@ I_{fault,max} = I_{primary} \times ALF
 ### 10. VT Calculations
 
 - **VT Ratio:**  
-  \[
+  ```math
   \text{VT Ratio} = \frac{V_{primary}}{V_{secondary}}
-  \]
+  ```
 - **Rated Secondary Voltage:**  
-  \[
+  ```math
   V_{rated,sec} = V_{secondary} \times \text{rated voltage factor}
-  \]
+  ```
 - **Burden Impedance:**  
-  \[
+  ```math
   Z_{burden} = \frac{S_{burden}}{V_{secondary}^2} \times 1000
-  \]
+  ```
 - **Burden Status:**  
   Compared to recommended range for voltage level.
 
@@ -489,9 +489,9 @@ This feature helps determine the optimal padding resistance for Solkor protectio
 1. **Calculate Padding Resistance**
 
    - Use the formula:  
-     $$
+     ```math
      \text{Padding Resistance} = \frac{2000 - \text{loop resistance}}{2}
-     $$
+     ```
 
 2. **Find Best Combination of Standard Resistors**
 
@@ -523,15 +523,15 @@ This document explains the logic and calculations performed by the Transformer N
 ### 1. Naming Format Construction
 
 - **CT Ratio:**  
-  \[
+  ```math
   \text{CT Ratio} = \frac{I_{primary}}{I_{secondary}}
-  \]
+  ```
   Example: `100/5` (100A primary, 5A secondary)
 
 - **VT Ratio:**  
-  \[
+  ```math
   \text{VT Ratio} = \frac{V_{primary}}{V_{secondary}}
-  \]
+  ```
   Example: `11000/110` (11000V primary, 110V secondary)
 
 - **Standard Formats:**  

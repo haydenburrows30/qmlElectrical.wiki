@@ -8,55 +8,55 @@ This document explains the calculations performed by the Ohm's Law Calculator (`
 
 ### 1. From Voltage and Current (V, I)
 
-```
+```math
 R = V / I
 ```
-```
+```math
 P = V * I
 ```
 
 ### 2. From Voltage and Resistance (V, R)
 
-```
+```math
 I = V / R
 ```
-```
+```math
 P = V * I
 ```
 
 ### 3. From Voltage and Power (V, P)
 
-```
+```math
 I = P / V
 ```
-```
+```math
 R = V / I
 ```
 
 ### 4. From Current and Resistance (I, R)
 
-```
+```math
 V = I * R
 ```
-```
+```math
 P = V * I
 ```
 
 ### 5. From Current and Power (I, P)
 
-```
+```math
 V = P / I
 ```
-```
+```math
 R = V / I
 ```
 
 ### 6. From Resistance and Power (R, P)
 
-```
+```math
 I = sqrt(P / R)
 ```
-```
+```math
 V = I * R
 ```
 
@@ -69,8 +69,8 @@ This document explains the calculations performed by the Base Impedance Calculat
 ### 1. Base Impedance
 
 **Formula:**  
-```
-Z_base = V_base^2 / S_base
+```math
+Z_{base} = V_{base}^2 / S_{base}
 ```
 
 - `Z_base`: Base impedance (Ω)
@@ -79,30 +79,30 @@ Z_base = V_base^2 / S_base
 
 **Unit Handling:**
 - If `V_base` is in kV and `S_base` is in MVA:
-  ```
-  Z_base = (V_base * 1000)^2 / (S_base * 1_000_000)
+  ```math
+  Z_{base} = (V_{base} \times 1000)^2 / (S_{base} \times 1\,000\,000)
   ```
 - If `V_base` is in V and `S_base` is in VA:
-  ```
-  Z_base = V_base^2 / S_base
+  ```math
+  Z_{base} = V_{base}^2 / S_{base}
   ```
 
 ### 2. Base Current
 
 - **Single-phase:**
-  ```
-  I_base_1ph = S_base / V_base
+  ```math
+  I_{base,1\phi} = S_{base} / V_{base}
   ```
 - **Three-phase:**
-  ```
-  I_base_3ph = S_base / (sqrt(3) * V_base)
+  ```math
+  I_{base,3\phi} = S_{base} / (\sqrt{3} \cdot V_{base})
   ```
 
 ### 3. Base Admittance
 
 **Formula:**  
-```
-Y_base = 1 / Z_base
+```math
+Y_{base} = 1 / Z_{base}
 ```
 
 ## Per-Unit Impedance Calculator
@@ -114,8 +114,8 @@ This document explains the calculations performed by the Per-Unit Impedance Calc
 ### 1. Per-Unit Impedance Conversion
 
 **Formula:**  
-```
-Z_pu2 = Z_pu1 * (MVA_b2 / MVA_b1) * (kV_b1 / kV_b2)^2
+```math
+Z_{\text{pu,2}} = Z_{\text{pu,1}} \times \left(\frac{\text{MVA}_{b2}}{\text{MVA}_{b1}}\right) \times \left(\frac{\text{kV}_{b1}}{\text{kV}_{b2}}\right)^2
 ```
 
 - `Z_pu1`: Per-unit impedance on base 1
@@ -138,28 +138,27 @@ This document explains the calculations performed by the Voltage Divider Calcula
 
 ### 1. Total Resistance
 
-```
-R_total = R1 + R2
+```math
+R_{\text{total}} = R_1 + R_2
 ```
 
 ### 2. Current
 
-```
-I = Vin / R_total
+```math
+I = V_{\text{in}} / R_{\text{total}}
 ```
 
 ### 3. Output Voltage
 
-```
-Vout = Vin * (R2 / (R1 + R2))
+```math
+V_{\text{out}} = V_{\text{in}} \times \frac{R_2}{R_1 + R_2}
 ```
 
 ### 4. Power Dissipation
 
+```math
+P_{R_1} = I^2 \times R_1
 ```
-P_R1 = I^2 * R1
-```
-```
-P_R2 = I^2 * R2
-```
+```math
+P_{R_2} = I^2 \times R_2
 ```

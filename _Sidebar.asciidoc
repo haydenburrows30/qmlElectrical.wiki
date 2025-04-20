@@ -1,10 +1,13 @@
-== Section Title
+== TOC
+---
+link:./Basic-Calculators[Basic Calculators]
 
-===
-.link:./Basic-Calculators[Basic Calculators]
-.link:./Cable-Calculators[Cable Calculators]
-.link:./Protection-Calculators[Protection Calculators]
-.link:./Theory-Calculators[Theory Calculators]
-.link:./Renewables-Calculators[Renewables Calculators]
-.link:./wind_turbine[Wind Turbine]
-===
+link:./Cable-Calculators[Cable Calculators]
+
+link:./Protection-Calculators[Protection Calculators]
+
+link:./Theory-Calculators[Theory Calculators]
+
+link:./Renewables-Calculators[Renewables Calculators]
+
+link:./wind_turbine[Wind Turbine]

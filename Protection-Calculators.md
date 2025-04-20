@@ -183,7 +183,7 @@ This document explains the calculations performed by the Fault Current Calculato
   R = \frac{Z_{pu}}{\sqrt{1 + (X/R)^2}}
   \]
 
-## 3. Motor Contribution
+### 3. Motor Contribution
 
 - **Motor Impedance (pu):**  
   \[
@@ -419,7 +419,7 @@ This document explains the calculations performed by the Instrument Transformer 
 S_{min} = \frac{V_{knee}}{20 \times I_{sec}}
 \]
 
-## 4. ALF (Accuracy Limit Factor) and Maximum Fault Current
+### 4. ALF (Accuracy Limit Factor) and Maximum Fault Current
 
 - **Extracted from protection class (e.g., "5P20" → ALF = 20):**
 \[
@@ -477,8 +477,6 @@ I_{fault,max} = I_{primary} \times ALF
   \]
 - **Burden Status:**  
   Compared to recommended range for voltage level.
-
-[Solkor Rf](solkor_rf)
 
 ## Solkor Padding Resistance
 

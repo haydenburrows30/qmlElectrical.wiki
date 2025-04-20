@@ -73,9 +73,9 @@ This document explains the calculations performed by the Base Impedance Calculat
 Z_{base} = V_{base}^2 / S_{base}
 ```
 
-- `Z_base`: Base impedance (Ω)
-- `V_base`: Base voltage (V or kV)
-- `S_base`: Base apparent power (VA, kVA, or MVA)
+$Z_{base}: \text{Base impedance (Ω)} $
+$V_{base}: \text{Base voltage (V or kV)} $
+$S_{base}: \text{Base apparent power (VA, kVA, or MVA)} $
 
 **Unit Handling:**
 - If `V_base` is in kV and `S_base` is in MVA:
@@ -118,12 +118,12 @@ This document explains the calculations performed by the Per-Unit Impedance Calc
 Z_{\text{pu,2}} = Z_{\text{pu,1}} \times \left(\frac{\text{MVA}_{b2}}{\text{MVA}_{b1}}\right) \times \left(\frac{\text{kV}_{b1}}{\text{kV}_{b2}}\right)^2
 ```
 
-- `Z_pu1`: Per-unit impedance on base 1
-- `Z_pu2`: Per-unit impedance on base 2
-- `MVA_b1`: Old base MVA
-- `MVA_b2`: New base MVA
-- `kV_b1`: Old base kV
-- `kV_b2`: New base kV
+$Z_{pu1}: \text{Per-unit impedance on base 1} $
+$Z_{pu2}: \text{er-unit impedance on base 2} $
+$MVA_{b1}: \text{Old base MVA} $
+$MVA_{b2}: \text{New base MVA} $
+$kV_{b1}: \text{Old base kV} $
+$kV_{b2}: \text{New base kV} $
 
 ### 2. Unit Handling
 

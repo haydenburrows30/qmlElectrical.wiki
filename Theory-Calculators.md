@@ -202,8 +202,9 @@ This document explains the calculations performed by the Machine Calculator (`ma
   ```math
   N = N_s
   ```
+```math
   slip = 0
-
+```
 ### 5. Torque Calculation
 
 **Formula:**  
@@ -316,10 +317,10 @@ N: \text{Motor Speed (rpm)}
 T_{start} = T_{nom} \times M_{torque}
 ```
 ```math
-T_{start}: Starting Torque (Nm or as a percentage of full load torque)
+T_{start}: \text{Starting Torque (Nm or as a percentage of full load torque)}
 ```
 ```math
-M_{torque}: Starting Torque Multiplier (depends on motor type and starting method)
+M_{torque}: \text{Starting Torque Multiplier (depends on motor type and starting method)}
 ```
 
 ### 5. Estimated Temperature Rise
@@ -332,13 +333,13 @@ M_{torque}: Starting Torque Multiplier (depends on motor type and starting metho
 \text{Temp Rise} = \text{Heat Generated} \times 0.1 \times F_{thermal} \times F_{duty}
 ```
 ```math
-t_{start}: Starting Duration (s)
+t_{start}: \text{Starting Duration (s)}
 ```
 ```math
-F_{thermal}: Thermal factor (depends on motor type)
+F_{thermal}: \text{Thermal factor (depends on motor type)}
 ```
 ```math
-F_{duty}: Duty cycle factor (depends on duty cycle)
+F_{duty}: \text{Duty cycle factor (depends on duty cycle)}
 ```
 
 ### 6. Cable Size Recommendation
@@ -346,7 +347,7 @@ F_{duty}: Duty cycle factor (depends on duty cycle)
 The minimum cable size is selected based on the full load current, using standard thresholds.
 
 **Example:**  
-If \( I_{FL} \leq 10 \) A, recommend "1.5 mm²" cable, etc.
+If $I_{FL} \leq 10 A, recommend "1.5 mm²" cable, etc. $
 
 ### 7. Estimated Start Duration
 
@@ -355,13 +356,13 @@ If \( I_{FL} \leq 10 \) A, recommend "1.5 mm²" cable, etc.
 t_{est} = t_{start} \times F_{type} \times F_{method} \times \left(1 + \frac{P}{100}\right)
 ```
 ```math
-t_{est}: Estimated Start Duration (s)
+t_{est}: \text{Estimated Start Duration (s)}
 ```
 ```math
-F_{type}: Motor type factor
+F_{type}: \text{Motor type factor}
 ```
 ```math
-F_{method}: Starting method factor
+F_{method}: \text{Starting method factor}
 ```
 
 ### 8. Starting Energy Usage
@@ -371,10 +372,10 @@ F_{method}: Starting method factor
 E_{start} = \sqrt{3} \times V \times I_{start} \times PF \times \left(\frac{t_{est}}{3600}\right) \times F_{adj}
 ```
 ```math
-E_{start}: Starting Energy (kWh)
+E_{start}: \text{Starting Energy (kWh)}
 ```
 ```math
-F_{adj}: Adjustment factor (0.6 for VFD, 0.8 for Soft Starter, 1.0 otherwise)
+F_{adj}: \text{Adjustment factor (0.6 for VFD, 0.8 for Soft Starter, 1.0 otherwise)}
 ```
 
 ## Three-Phase Sine Wave Calculator
@@ -390,13 +391,13 @@ This document explains the calculations performed by the ThreePhaseSineWaveModel
 v(t) = A \cdot \sin(2\pi f t + \theta)
 ```
 ```math
-A: Amplitude (peak value)
+A: \text{Amplitude (peak value)}
 ```
 ```math
-f: Frequency (Hz)
+f: \text{Frequency (Hz)}
 ```
 ```math
-\theta: Phase angle (degrees, converted to radians)
+\theta: \text{Phase angle (degrees, converted to radians)}
 ```
 
 Each phase (A, B, C) is generated with its own amplitude and phase angle.
@@ -418,7 +419,7 @@ Each phase (A, B, C) is generated with its own amplitude and phase angle.
 ```math
 \text{RMS}_{ab} = \sqrt{\frac{1}{N} \sum_{i=1}^N (y_a - y_b)^2}
 ```
-(similar for \(bc\) and \(ca\))
+similar for ${bc} \text{ and } {ca} $
 
 ### 4. Sequence Components
 
@@ -434,7 +435,7 @@ Each phase (A, B, C) is generated with its own amplitude and phase angle.
   ```math
   V_0 = \left| \frac{V_a + V_b + V_c}{3} \right|
   ```
-  where \(a = 1 \angle 120^\circ\).
+  where $a = 1 \angle 120^\circ$
 
 ### 5. Power Calculations
 
@@ -477,11 +478,11 @@ This document explains the calculations performed by the Transformer Calculator 
 ```
 
 ```math
-V_{primary}: Primary voltage (V)
+V_{primary}: \text{Primary voltage (V)}
 ```
 
 ```math
-V_{secondary}: Secondary voltage (V)
+V_{secondary}: \text{Secondary voltage (V)}
 ```
 
 
@@ -501,10 +502,10 @@ V_{secondary}: Secondary voltage (V)
 I = \frac{S}{\sqrt{3} \times V}
 ```
 ```math
-S: Apparent power (VA)
+S: \text{Apparent power (VA)}
 ```
 ```math
-V: Line-to-line voltage (V)
+V: \text{Line-to-line voltage (V)}
 ```
 
 ## 4. Vector Group Current Correction
@@ -521,13 +522,13 @@ Z\% = \sqrt{R\%^2 + X\%^2}
 X\% = \sqrt{Z\%^2 - R\%^2}
 ```
 ```math
-Z\%: Impedance percent
+Z\%: \text{Impedance percent}
 ```
 ```math
-R\%: Resistance percent
+R\%: \text{Resistance percent}
 ```
 ```math
-X\%: Reactance percent
+X\%: \text{Reactance percent}
 ```
 
 ### 6. Short Circuit Power
@@ -537,10 +538,10 @@ X\%: Reactance percent
 S_{sc} = \frac{S_{rated} \times 100}{Z\%}
 ```
 ```math
-S_{sc}: Short circuit power (MVA)
+S_{sc}: \text{Short circuit power (MVA)}
 ```
 ```math
-{rated}: Rated apparent power (kVA)
+S_{rated}: \text{Rated apparent power (kVA)}
 ```
 
 ### 7. Voltage Drop
@@ -550,7 +551,7 @@ S_{sc}: Short circuit power (MVA)
 \text{VD}\% = R\% \times \cos\phi + X\% \times \sin\phi
 ```
 ```math
-\cos\phi is typically assumed as 0.8.
+\cos\phi \text{ is typically assumed as 0.8 }
 ```
 
 ### 8. Copper Losses

@@ -204,9 +204,10 @@ Z_{line} = R_{line} \cdot L + j X_{line} \cdot L
 
 ### 10. Harmonic Limits
 
-- **Harmonic current limits:**  
+- **Harmonic current limits:**
+
   ```math
-  I_{harmonic,n} = \frac{\text{limit (\%)} \times \text{FLC}}{100}
+  I_{harmonic,n} = \frac{\text{limit (\%)} \times \text{FLC}}\times{100}
   ```
 
 ## Transmission Line Calculator
@@ -217,13 +218,16 @@ This document explains the calculations performed by the Transmission Line Calcu
 
 ### 1. Skin Effect
 
-**Formula:**  
-```math
+**Formula:**
+
+<!-- ```math
 R_{ac} = R_{dc} \times \left[1 + 0.00477 \sqrt{f} \times (1 + 0.00403 (T - 20))\right]
-```
-- \(R_{dc}\): DC resistance (Ω/km)
-- \(f\): Frequency (Hz)
-- \(T\): Conductor temperature (°C)
+``` -->
+
+$kV_{b2}: \text{New base kV} $
+$R_{dc}: \text{DC resistance (Ω/km)} $
+$f: \text{Frequency (Hz)} $
+$T: \text{Conductor temperature (°C)} $
 
 ### 2. Bundle GMR (Geometric Mean Radius)
 
@@ -238,9 +242,9 @@ D_e = 658.5 \sqrt{\frac{\rho_{earth}}{f}}
 ```math
 Z_e = 4\pi f \times 10^{-4} + j \left[4\pi f \times 10^{-4} \ln\left(\frac{D_e}{\text{GMR}_{bundle}}\right)\right]
 ```
-- \(\rho_{earth}\): Earth resistivity (Ω·m)
-- \(f\): Frequency (Hz)
-- \(\text{GMR}_{bundle}\): Bundle geometric mean radius (m)
+$\rho_{earth}: \text{Earth resistivity (m)}$
+$f: \text{Frequency (Hz)}$
+$\text{GMR}_{bundle}: \text{Bundle geometric mean radius (m)}$
 
 ### 4. Primary Parameters
 
@@ -248,14 +252,14 @@ Z_e = 4\pi f \times 10^{-4} + j \left[4\pi f \times 10^{-4} \ln\left(\frac{D_e}{
 ```math
 Z = R_{ac} + j\omega L
 ```
-- \(L\): Inductance (mH/km, converted to H/km)
+$L: \text{Inductance (mH/km, converted to H/km)}$
 
 **Shunt Admittance:**  
 ```math
 Y = G + j\omega C
 ```
-- \(C\): Capacitance (μF/km, converted to F/km)
-- \(G\): Conductance (S/km)
+$C: \text{Capacitance (μF/km, converted to F/km)}$
+$G: \text{Conductance (S/km)}$
 
 ### 5. Characteristic Impedance
 
@@ -271,8 +275,8 @@ Z_c = \sqrt{\frac{Z}{Y}}
 ```math
 \text{SIL} = \frac{V^2}{|Z_c|}
 ```
-- \(V\): Nominal voltage (kV)
-- \(Z_c\): Characteristic impedance (Ω)
+$V: \text{Nominal voltage (kV)}$
+$Z_c: \text{Characteristic impedance } \Omega $
 - Result in MW.
 
 ### 7. Propagation Constant
@@ -313,8 +317,8 @@ This document explains the calculations performed by the Voltage Drop Calculator
 ```math
 R_{\text{per meter}} = \frac{\rho}{A}
 ```
-- \(\rho\): Resistivity (Ω·mm²/m), 0.0168 for copper, 0.0278 for aluminum
-- \(A\): Cross-sectional area (mm²)
+$\rho: \text{Resistivity } (\Omega mm²/m ) \text{ 0.0168 for copper, 0.0278 for aluminum}$
+$A: \text{Cross-sectional area (mm²)}$
 
 ```math
 X_{\text{per meter}} = 0.0001
@@ -329,7 +333,7 @@ R_{\text{total}} = R_{\text{per meter}} \times L
 ```math
 X_{\text{total}} = X_{\text{per meter}} \times L
 ```
-- \(L\): Cable length (m)
+$L: \text{Cable length (m)}$
 
 ### 3. Voltage Drop Calculation
 
@@ -341,18 +345,17 @@ X_{\text{total}} = X_{\text{per meter}} \times L
   ```math
   \Delta V = \sqrt{3} \cdot I \cdot (R_{\text{total}} \cos\phi + X_{\text{total}} \sin\phi)
   ```
-- \(I\): Load current (A)
-- \(\cos\phi = 0.9\) (power factor)
-- \(\sin\phi = \sqrt{1 - 0.9^2}\)
+$I: Load current (A) $
+$\cos \phi = 0.9 / (power factor)$
+$\sin \phi = \sqrt{1 - 0.9^2}$
 
 ### 4. Drop Percentage
 
 ```math
 \text{Drop \%} = \frac{\Delta V}{V_{\text{system}}} \times 100
 ```
-- \(V_{\text{system}}\): System voltage (V)
+$V_{\text{system}}: \text{System voltage (V) }$
 
-[VR32 CL7](vr32)
 
 # VR32 CL-7 Calculator: Calculation Documentation
 
@@ -427,15 +430,15 @@ Z_0 = \sqrt{\frac{Z}{Y}}
 
 Where:
 
-- **$Z$**: Series impedance per unit length ($R + j\omega L$)
-- **$Y$**: Shunt admittance per unit length ($G + j\omega C$)
+**$Z$**: Series impedance per unit length ($R + j\omega L$)
+**$Y$**: Shunt admittance per unit length ($G + j\omega C$)
 
 **Parameter definitions:**
-- $R$: Resistance per unit length ($\Omega$/km)
-- $L$: Inductance per unit length (H/km)
-- $G$: Conductance per unit length (S/km)
-- $C$: Capacitance per unit length (F/km)
-- $\omega$: Angular frequency ($2\pi f$)
+$R$: Resistance per unit length ($\Omega$/km)
+$L$: Inductance per unit length (H/km)
+$G$: Conductance per unit length (S/km)
+$C$: Capacitance per unit length (F/km)
+$\omega$: Angular frequency ($2\pi f$)
 
 ### Effects of Increasing Conductance ($G$)
 

@@ -1,8 +1,8 @@
 # Theory Calculators
 
-[Harmonics Analyzer](harmonics.md)
-[RLC](RLC.md)
-[Electric Machines](machine.md)
-[Motor Starting](motor.md)
-[Three Phase Analyzer](three_phase.md)
-[Transformer](transformer.md)
+[Harmonics Analyzer](harmonics)
+[RLC](RLC)
+[Electric Machines](machine)
+[Motor Starting](motor)
+[Three Phase Analyzer](three_phase)
+[Transformer](transformer)

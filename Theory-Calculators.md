@@ -8,7 +8,6 @@ This document explains the calculations performed by the Harmonic Analysis Calcu
 
 ### 1. Waveform Synthesis
 
-**Formula:**  
 ```math
 y(t) = \sum_{n=1}^{N} A_n \cdot \sin(n t + \phi_n)
 ```
@@ -23,29 +22,39 @@ $$
 
 ### 2. Total Harmonic Distortion (THD)
 
-**Formula:**  
 ```math
 \text{THD} = \frac{\sqrt{\sum_{n=2}^{N} A_n^2}}{A_1} \times 100\%
 ```
-- \(A_1\): Fundamental amplitude
-- \(A_n\): Amplitude of the \(n\)-th harmonic
+$$
+\begin{align}
+\mbox{$A_1$} & = \text{Fundamental amplitude} \\
+\mbox{$A_n$} & = \text{Amplitude of the } n^{th} \text{ harmonic} \\
+\end{align}
+$$
 
 ### 3. Crest Factor (CF)
 
-**Formula:**  
 ```math
 \text{CF} = \frac{\text{Peak}}{\text{RMS}}
 ```
-- Peak: Maximum absolute value of the waveform
-- RMS: Root mean square of the waveform
+
+$$
+\begin{align}
+\mbox{Peak} & = \text{Maximum absolute value of the waveform} \\
+\mbox{RMS} & = \text{Root mean square of the waveform} \\
+\end{align}
+$$
 
 ### 4. Form Factor (FF)
 
-**Formula:**  
 ```math
 \text{FF} = \frac{\text{RMS}}{\text{Average (rectified)}}
 ```
-- Average (rectified): Mean of the absolute value of the waveform
+$$
+\begin{align}
+\mbox{Average (rectified)} & = \text{Mean of the absolute value of the waveform} \\a
+\end{align}
+$$
 
 ### 5. Individual Harmonic Distortion
 
@@ -68,9 +77,13 @@ This document explains the calculations performed by the RLC Calculator (`rlc.py
 f_0 = \frac{1}{2\pi\sqrt{LC}}
 ```
 
-- \( L \): Inductance (H)
-- \( C \): Capacitance (F)
-- \( f_0 \): Resonant frequency (Hz)
+$$
+\begin{align}
+\mbox{$L$} & = \text{Inductance (H)} \\
+\mbox{$C$} & = \text{Capacitance (F)} \\
+\mbox{$f_0$} & = \text{Resonant frequency (Hz)} \\
+\end{align}
+$$
 
 ### 2. Impedance and Gain
 
@@ -100,8 +113,12 @@ f_0 = \frac{1}{2\pi\sqrt{LC}}
   \text{Gain} = \frac{1}{|Z|}
   ```
 
-- \( R \): Resistance (Ω)
-- \( \omega = 2\pi f \): Angular frequency (rad/s)
+$$
+\begin{align}
+\mbox{$R$} & = \text{Inductance (H)} \\
+\mbox{$\omega$} & = 2 \pi f  : \text {Angular frequency (rad/s)} \\
+\end{align}
+$$
 
 ### 3. Quality Factor (Q)
 

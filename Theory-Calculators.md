@@ -1,13 +1,450 @@
 # Theory Calculators
 
-[Harmonics Analyzer](harmonics)
+## Harmonic Analysis Calculator: Calculation Documentation
 
-[RLC](RLC)
+This document explains the calculations performed by the Harmonic Analysis Calculator (`harmonic_analysis.py`) for waveform synthesis and harmonic distortion analysis.
 
-[Electric Machines](machine)
+---
 
-[Motor Starting](motor)
+### 1. Waveform Synthesis
 
-[Three Phase Analyzer](three_phase)
+**Formula:**  
+\[
+y(t) = \sum_{n=1}^{N} A_n \cdot \sin(n t + \phi_n)
+\]
+- \(A_n\): Amplitude of the \(n\)-th harmonic
+- \(\phi_n\): Phase angle of the \(n\)-th harmonic (degrees, converted to radians)
+- \(t\): Time (radians)
 
-[Transformer](transformer)
+### 2. Total Harmonic Distortion (THD)
+
+**Formula:**  
+\[
+\text{THD} = \frac{\sqrt{\sum_{n=2}^{N} A_n^2}}{A_1} \times 100\%
+\]
+- \(A_1\): Fundamental amplitude
+- \(A_n\): Amplitude of the \(n\)-th harmonic
+
+### 3. Crest Factor (CF)
+
+**Formula:**  
+\[
+\text{CF} = \frac{\text{Peak}}{\text{RMS}}
+\]
+- Peak: Maximum absolute value of the waveform
+- RMS: Root mean square of the waveform
+
+### 4. Form Factor (FF)
+
+**Formula:**  
+\[
+\text{FF} = \frac{\text{RMS}}{\text{Average (rectified)}}
+\]
+- Average (rectified): Mean of the absolute value of the waveform
+
+### 5. Individual Harmonic Distortion
+
+**Formula (for each displayed harmonic):**  
+\[
+\text{Distortion}_n = \frac{A_n}{A_1} \times 100\%
+\]
+- Calculated for 1st, 3rd, 5th, 7th, 11th, and 13th harmonics
+
+## RLC Calculator: Calculation Documentation
+
+This document explains the calculations performed by the RLC Calculator (`rlc.py`) for analyzing series and parallel RLC circuits.
+
+---
+
+### 1. Resonant Frequency
+
+**Formula:**  
+\( f_0 = \frac{1}{2\pi\sqrt{LC}} \)
+
+- \( L \): Inductance (H)
+- \( C \): Capacitance (F)
+- \( f_0 \): Resonant frequency (Hz)
+
+### 2. Impedance and Gain
+
+#### Series RLC Circuit
+
+- **Impedance:**  
+  \( Z = R + j\omega L + \frac{1}{j\omega C} \)
+- **Gain:**  
+  \( \text{Gain} = \frac{1}{|Z|} \)
+
+#### Parallel RLC Circuit
+
+- **Admittance:**  
+  \( Y = \frac{1}{R} + \frac{1}{j\omega L} + j\omega C \)
+- **Impedance:**  
+  \( Z = \frac{1}{Y} \)
+- **Gain:**  
+  \( \text{Gain} = \frac{1}{|Z|} \)
+
+- \( R \): Resistance (Ω)
+- \( \omega = 2\pi f \): Angular frequency (rad/s)
+
+### 3. Quality Factor (Q)
+
+- **Series:**  
+  \( Q = \frac{1}{R}\sqrt{\frac{L}{C}} \)
+
+- **Parallel:**  
+  \( Q = R\sqrt{\frac{C}{L}} \)
+
+### 4. Frequency Sweep
+
+- The calculator generates frequency points densely around the resonant frequency for accurate visualization of resonance effects.
+
+## Machine Calculator
+
+This document explains the calculations performed by the Machine Calculator (`machine_calculator.py`) for electric machine characteristics.
+
+---
+
+### 1. Rated Current Calculation
+
+**Input Mode "VP" (Voltage & Power):**
+
+- **DC Machines:**  
+  \( I = \frac{P \times 1000}{V \times \text{efficiency}} \)
+
+- **3-Phase AC Machines:**  
+  \( I = \frac{P \times 1000}{\sqrt{3} \times V \times \text{PF} \times \text{efficiency}} \)
+
+### 2. Input Power Calculation
+
+- **DC Machines:**  
+  \( P_{\text{in}} = V \times I / 1000 \) (kW)
+
+- **3-Phase AC Machines:**  
+  \( P_{\text{in}} = \sqrt{3} \times V \times I \times \text{PF} / 1000 \) (kW)
+
+### 3. Efficiency and Losses
+
+- **Motors:**  
+  \( P_{\text{out}} = P_{\text{in}} \times \text{efficiency} \)  
+  \( \text{Losses} = P_{\text{in}} \times (1 - \text{efficiency}) \)
+
+- **Generators:**  
+  \( P_{\text{in}} = P_{\text{out}} / \text{efficiency} \)  
+  \( \text{Losses} = P_{\text{in}} - P_{\text{out}} \)
+
+### 4. Speed and Slip
+
+- **Synchronous Speed:**  
+  \( N_s = \frac{120 \times f}{\text{poles}} \)
+
+- **Induction Motor Speed:**  
+  \( N = N_s \times (1 - \text{slip}) \)
+
+- **Synchronous Machines:**  
+  \( N = N_s \), slip = 0
+
+### 5. Torque Calculation
+
+**Formula:**  
+\( T = \frac{9550 \times P_{\text{out}}}{N} \) (Nm)  
+(9550 is the constant for kW and rpm to Nm)
+
+### 6. Temperature Rise
+
+**Thermal Resistance:**  
+\( \text{Thermal Resistance} = \frac{0.05}{0.1 + P^{0.7}} \) (°C/W)
+
+**Temperature Rise:**  
+\( \text{Temp Rise} = \text{Losses} \times 1000 \times \text{Thermal Resistance} \times \text{Cooling Factor} \)
+
+- Cooling factor:  
+  - TEFC: 1.0  
+  - ODP: 1.2  
+  - TENV: 0.8
+
+### 7. Efficiency Derating
+
+If temperature rise exceeds the class limit, efficiency is reduced by up to 5% (capped at 60% minimum).
+
+### 8. Torque Characteristics
+
+- **Induction Motor:**  
+  - Starting Torque = 1.5 × Running Torque  
+  - Breakdown Torque = 2.5 × Running Torque  
+  - Pullup Torque = 1.8 × Running Torque
+
+- **Synchronous Motor:**  
+  - Starting Torque = 1.0 × Running Torque  
+  - Breakdown Torque = 2.0 × Running Torque  
+  - Pullup Torque = 1.2 × Running Torque
+
+- **DC Machines:**  
+  - All = 1.6 × Running Torque
+
+## Motor Calculator
+
+This document explains the calculations performed by the Motor Calculator (`motor_calculator.py`) for determining electric motor starting characteristics.
+
+---
+
+### 1. Full Load Current (FLC)
+
+**Formula:**  
+\[
+I_{FL} = \frac{P \times 1000}{\sqrt{3} \times V \times \eta \times PF}
+\]
+
+- \( P \): Motor Power (kW)
+- \( V \): Voltage (V)
+- \( \eta \): Efficiency (decimal, e.g. 0.9)
+- \( PF \): Power Factor (decimal, e.g. 0.85)
+- \( I_{FL} \): Full Load Current (A)
+
+### 2. Starting Current
+
+**Formula:**  
+\[
+I_{start} = I_{FL} \times M_{start}
+\]
+
+- \( I_{start} \): Starting Current (A)
+- \( M_{start} \): Starting Current Multiplier (depends on motor type and starting method)
+
+### 3. Nominal Torque
+
+**Formula:**  
+\[
+T_{nom} = \frac{9550 \times P}{N}
+\]
+
+- \( T_{nom} \): Nominal Torque (Nm)
+- \( P \): Motor Power (kW)
+- \( N \): Motor Speed (rpm)
+- 9550: Conversion constant for kW and rpm to Nm
+
+### 4. Starting Torque
+
+**Formula:**  
+\[
+T_{start} = T_{nom} \times M_{torque}
+\]
+
+- \( T_{start} \): Starting Torque (Nm or as a percentage of full load torque)
+- \( M_{torque} \): Starting Torque Multiplier (depends on motor type and starting method)
+
+### 5. Estimated Temperature Rise
+
+**Formulas:**  
+\[
+\text{Heat Generated} = \left( \frac{I_{start}}{I_{FL}} \right)^2 \times t_{start}
+\]
+\[
+\text{Temp Rise} = \text{Heat Generated} \times 0.1 \times F_{thermal} \times F_{duty}
+\]
+
+- \( t_{start} \): Starting Duration (s)
+- \( F_{thermal} \): Thermal factor (depends on motor type)
+- \( F_{duty} \): Duty cycle factor (depends on duty cycle)
+
+### 6. Cable Size Recommendation
+
+**Logic:**  
+- The minimum cable size is selected based on the full load current, using standard thresholds.
+
+**Example:**  
+If \( I_{FL} \leq 10 \) A, recommend "1.5 mm²" cable, etc.
+
+### 7. Estimated Start Duration
+
+**Formula:**  
+\[
+t_{est} = t_{start} \times F_{type} \times F_{method} \times \left(1 + \frac{P}{100}\right)
+\]
+
+- \( t_{est} \): Estimated Start Duration (s)
+- \( F_{type} \): Motor type factor
+- \( F_{method} \): Starting method factor
+
+### 8. Starting Energy Usage
+
+**Formula:**  
+\[
+E_{start} = \sqrt{3} \times V \times I_{start} \times PF \times \left(\frac{t_{est}}{3600}\right) \times F_{adj}
+\]
+
+- \( E_{start} \): Starting Energy (kWh)
+- \( F_{adj} \): Adjustment factor (0.6 for VFD, 0.8 for Soft Starter, 1.0 otherwise)
+
+## Three-Phase Sine Wave Calculator
+
+This document explains the calculations performed by the ThreePhaseSineWaveModel (`three_phase.py`) for three-phase waveform analysis.
+
+---
+
+### 1. Waveform Generation
+
+**Formula:**  
+\[
+v(t) = A \cdot \sin(2\pi f t + \theta)
+\]
+- \(A\): Amplitude (peak value)
+- \(f\): Frequency (Hz)
+- \(\theta\): Phase angle (degrees, converted to radians)
+
+Each phase (A, B, C) is generated with its own amplitude and phase angle.
+
+### 2. RMS and Peak Values
+
+- **RMS:**  
+  \[
+  \text{RMS} = \sqrt{\frac{1}{N} \sum_{i=1}^N y_i^2}
+  \]
+- **Peak:**  
+  \[
+  \text{Peak} = \max(|y_i|)
+  \]
+
+### 3. Line-to-Line RMS
+
+**Formula:**  
+\[
+\text{RMS}_{ab} = \sqrt{\frac{1}{N} \sum_{i=1}^N (y_a - y_b)^2}
+\]
+(similar for \(bc\) and \(ca\))
+
+### 4. Sequence Components
+
+- **Positive Sequence:**  
+  \[
+  V_1 = \left| \frac{V_a + a V_b + a^2 V_c}{3} \right|
+  \]
+- **Negative Sequence:**  
+  \[
+  V_2 = \left| \frac{V_a + a^2 V_b + a V_c}{3} \right|
+  \]
+- **Zero Sequence:**  
+  \[
+  V_0 = \left| \frac{V_a + V_b + V_c}{3} \right|
+  \]
+  where \(a = 1 \angle 120^\circ\).
+
+### 5. Power Calculations
+
+- **Active Power (kW):**  
+  \[
+  P = \sum_{\text{phases}} V_{\text{rms}} I \cos(\phi) / 1000
+  \]
+- **Reactive Power (kVAR):**  
+  \[
+  Q = \sum_{\text{phases}} V_{\text{rms}} I \sin(\phi) / 1000
+  \]
+- **Apparent Power (kVA):**  
+  \[
+  S = \sum_{\text{phases}} V_{\text{rms}} I / 1000
+  \]
+
+### 6. Power Factor
+
+**Formula:**  
+\[
+\text{PF} = |\cos(\text{current angle} - \text{voltage angle})|
+\]
+Calculated for each phase and averaged.
+
+### 7. Total Harmonic Distortion (THD)
+
+- Returns a placeholder value based on frequency for demonstration.
+- Not a true harmonic analysis.
+
+## Transformer Calculator
+
+This document explains the calculations performed by the Transformer Calculator (`transformer_calculator.py`) for transformer voltage, current, impedance, and efficiency.
+
+---
+
+### 1. Turns Ratio
+
+**Formula:**  
+\[
+\text{Turns Ratio} = \frac{V_{primary}}{V_{secondary}}
+\]
+
+- \( V_{primary} \): Primary voltage (V)
+- \( V_{secondary} \): Secondary voltage (V)
+
+### 2. Corrected Ratio (Vector Group)
+
+- For certain vector groups (e.g., delta-wye), the ratio is multiplied by \(\sqrt{3}\) or other factors.
+
+**Formula:**  
+\[
+\text{Corrected Ratio} = \text{Turns Ratio} \times \text{Vector Group Factor}
+\]
+
+### 3. Primary and Secondary Current
+
+**Formula (3-phase):**  
+\[
+I = \frac{S}{\sqrt{3} \times V}
+\]
+
+- \( S \): Apparent power (VA)
+- \( V \): Line-to-line voltage (V)
+
+## 4. Vector Group Current Correction
+
+- For delta-wye, wye-delta, and other groups, the current calculation is adjusted according to the connection.
+
+### 5. Impedance, Resistance, and Reactance Percent
+
+**Formulas:**  
+\[
+Z\% = \sqrt{R\%^2 + X\%^2}
+\]
+\[
+X\% = \sqrt{Z\%^2 - R\%^2}
+\]
+
+- \( Z\% \): Impedance percent
+- \( R\% \): Resistance percent
+- \( X\% \): Reactance percent
+
+### 6. Short Circuit Power
+
+**Formula:**  
+\[
+S_{sc} = \frac{S_{rated} \times 100}{Z\%}
+\]
+- \( S_{sc} \): Short circuit power (MVA)
+- \( S_{rated} \): Rated apparent power (kVA)
+
+### 7. Voltage Drop
+
+**Formula:**  
+\[
+\text{VD}\% = R\% \times \cos\phi + X\% \times \sin\phi
+\]
+- \(\cos\phi\) is typically assumed as 0.8.
+
+### 8. Copper Losses
+
+**Formula:**  
+\[
+R\% = \frac{\text{Copper Losses} \times 100}{S_{rated} \times 1000}
+\]
+
+### 9. Efficiency
+
+**Formula:**  
+\[
+\text{Efficiency} = \frac{\text{Input Power} - \text{Losses}}{\text{Input Power}} \times 100
+\]
+- Losses include copper and iron losses.
+
+### 10. Temperature Rise
+
+**Formula:**  
+\[
+\text{Temp Rise} = \frac{\text{Copper Losses}}{S_{rated} \times \text{cooling factor}} + 30
+\]
+- Cooling factor is typically 12 for ONAN cooling.

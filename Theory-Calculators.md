@@ -12,9 +12,22 @@ This document explains the calculations performed by the Harmonic Analysis Calcu
 ```math
 y(t) = \sum_{n=1}^{N} A_n \cdot \sin(n t + \phi_n)
 ```
-- \(A_n\): Amplitude of the \(n\)-th harmonic
-- \(\phi_n\): Phase angle of the \(n\)-th harmonic (degrees, converted to radians)
-- \(t\): Time (radians)
+
+$$
+\begin{align}
+\mbox{Union: } & A\cup B = \{x\mid x\in A \mbox{ or } x\in B\} \\
+\mbox{Concatenation: } & A\circ B  = \{xy\mid x\in A \mbox{ and } y\in B\} \\
+\mbox{Star: } & A^\star  = \{x_1x_2\ldots x_k \mid  k\geq 0 \mbox{ and each } x_i\in A\} \\
+\end{align}
+$$
+
+$$
+\begin{align}
+A_n = \text{Amplitude of the } n^{th} \text{ harmonic}  
+phi_n = \text{Phase angle of the } n^{th} \text{ harmonic (degrees, converted to radians)}  
+t = \text{Time (radians)}
+\end{align}
+$$
 
 ### 2. Total Harmonic Distortion (THD)
 

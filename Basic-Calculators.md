@@ -4,8 +4,6 @@
 
 This document explains the calculations performed by the Ohm's Law Calculator (`ohms_law_calculator.py`) for basic circuit parameters.
 
----
-
 ### 1. From Voltage and Current (V, I)
 
 ```math
@@ -64,8 +62,6 @@ V = I * R
 
 This document explains the calculations performed by the Base Impedance Calculator (`base_impedance_calculator.py`) for per-unit system base values.
 
----
-
 ### 1. Base Impedance
 
 **Formula:**  
@@ -109,8 +105,6 @@ Y_{base} = 1 / Z_{base}
 
 This document explains the calculations performed by the Per-Unit Impedance Calculator (`per_unit_impedance_calculator.py`) for converting per-unit impedance between different bases.
 
----
-
 ### 1. Per-Unit Impedance Conversion
 
 **Formula:**  
@@ -133,8 +127,6 @@ $kV_{b2}: \text{New base kV} $
 ## Voltage Divider Calculator
 
 This document explains the calculations performed by the Voltage Divider Calculator (`voltage_divider_calculator.py`) for resistive voltage dividers.
-
----
 
 ### 1. Total Resistance
 
@@ -163,9 +155,7 @@ P_{R_1} = I^2 \times R_1
 P_{R_2} = I^2 \times R_2
 ```
 
-
 ## PowerCalculator
----
 
 ### 1. Current Calculation
 
@@ -180,7 +170,6 @@ I = \frac{\text{kVA} \times 1000}{V}
 ```math
 I = \frac{\text{kVA} \times 1000}{V \times \sqrt{3}}
 ```
----
 ## ChargingCalculator
 
 ### 1. Charging Current Calculation
@@ -196,7 +185,6 @@ Where:
 - \( L \): Length (km)
 
 ## ImpedanceCalculator
----
 ### 1. Impedance Magnitude
 
 ```math
@@ -214,7 +202,6 @@ Where:
 - \( X \): Reactance (Ω)
 
 ## ConversionCalculator
----
 ### 1. Power & Energy Conversions
 
 - **Watts to dBmW:**
@@ -280,7 +267,6 @@ Where:
   ```
 
 ## KwFromCurrentCalculator
----
 ### 1. kVA Calculation
 
 #### Single Phase

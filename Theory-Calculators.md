@@ -283,8 +283,12 @@ I_{FL}: \text{Full Load Current (A)}
 I_{start} = I_{FL} \times M_{start}
 ```
 
-- \( I_{start} \): Starting Current (A)
-- \( M_{start} \): Starting Current Multiplier (depends on motor type and starting method)
+```math
+I_{start}: \text{Starting Current (A)}
+```
+```math
+M_{start}: \text{Starting Current Multiplier (depends on motor type and starting method)}
+```
 
 ### 3. Nominal Torque
 

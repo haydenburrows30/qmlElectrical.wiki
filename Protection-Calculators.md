@@ -6,7 +6,7 @@ This document explains the calculations performed by the Battery Calculator (`ba
 
 ### 1. Current Draw
 
-**Formula:**  
+
 ```math
 I = \frac{P}{V}
 ```
@@ -16,7 +16,7 @@ I = \frac{P}{V}
 
 ### 2. Required Capacity
 
-**Formula:**  
+
 ```math
 \text{Required Capacity (Ah)} = I \times t \times \frac{100}{\text{DoD}}
 ```
@@ -26,7 +26,7 @@ I = \frac{P}{V}
 
 ### 3. Recommended Capacity
 
-**Formula:**  
+
 ```math
 \text{Recommended Capacity (Ah)} = \text{Required Capacity} \times \text{Safety Factor}
 ```
@@ -37,7 +37,7 @@ I = \frac{P}{V}
 
 ### 4. Energy Storage
 
-**Formula:**  
+
 ```math
 \text{Energy Storage (kWh)} = \frac{\text{Recommended Capacity} \times V}{1000}
 ```
@@ -49,7 +49,7 @@ This document explains the calculations performed by the Earthing Calculator (`e
 
 ### 1. Grid Resistance
 
-**Formula:**  
+
 ```math
 R_g = \frac{\rho}{\pi L_{\text{total}}} \left[ \ln\left(\frac{2 L_{\text{total}}}{\sqrt{0.5 d}}\right) + \frac{A}{L_{\text{total}}^2} - 1 \right]
 ```
@@ -60,7 +60,7 @@ R_g = \frac{\rho}{\pi L_{\text{total}}} \left[ \ln\left(\frac{2 L_{\text{total}}
 
 ### 2. Rod Contribution
 
-**Formula:**  
+
 ```math
 R_{\text{rod}} = \frac{\rho}{2\pi l N} \left[ 1 + 0.8 \frac{l}{\sqrt{A}} \right]
 ```
@@ -75,7 +75,7 @@ R_{\text{total}} = \frac{R_g \cdot R_{\text{rod}}}{R_g + R_{\text{rod}} \cdot \t
 
 ### 3. Ground Potential Rise
 
-**Formula:**  
+
 ```math
 V_{\text{rise}} = I_{\text{fault}} \cdot R_{\text{total}}
 ```
@@ -110,7 +110,7 @@ This document explains the calculations performed by the Discrimination Analyzer
 
 ### 1. Relay Curve Equations
 
-**Formula:**  
+
 ```math
 t = \frac{a \cdot \text{TDS}}{(I/I_{\text{pickup}})^b - 1}
 ```
@@ -131,7 +131,7 @@ Curve constants are defined for each curve type (IEC Standard Inverse, Very Inve
 
 ### 3. Discrimination Margin
 
-**Formula:**  
+
 ```math
 \text{Margin} = t_{\text{backup}} - t_{\text{primary}}
 ```
@@ -325,7 +325,7 @@ This document explains the calculations performed by the Protection Relay Calcul
 
 ### 1. Relay Operating Time (IEC Curves)
 
-**Formula:**  
+
 ```math
 t = \frac{a \cdot \text{TDS}}{(M^b - 1)}
 ```
@@ -380,7 +380,7 @@ This document explains the calculations performed by the Instrument Transformer 
 
 ### 1. CT Ratio
 
-**Formula:**  
+
 ```math
 \text{CT Ratio} = \frac{I_{primary}}{I_{secondary}}
 ```
@@ -400,7 +400,7 @@ This document explains the calculations performed by the Instrument Transformer 
 
 ### 3. Minimum Accuracy Burden
 
-**Formula:**  
+
 ```math
 S_{min} = \frac{V_{knee}}{20 \times I_{sec}}
 ```
@@ -414,7 +414,7 @@ I_{fault,max} = I_{primary} \times ALF
 
 ### 5. Temperature Effect
 
-**Formula:**  
+
 ```math
 \text{Temperature Effect} = |\Delta T| \times \text{temp coefficient} \times 100
 ```
@@ -422,7 +422,7 @@ I_{fault,max} = I_{primary} \times ALF
 
 ### 6. Error Margin
 
-**Formula:**  
+
 ```math
 \text{Error Margin} = \text{base error} + (1 - PF) \times \text{base error} \times 0.5 + \text{temperature effect} \times 0.5
 ```
@@ -430,7 +430,7 @@ I_{fault,max} = I_{primary} \times ALF
 
 ### 7. Saturation Factor
 
-**Formula:**  
+
 ```math
 \text{Saturation Factor} = \frac{I_{sec} \times \sqrt{S_{burden}}}{V_{knee}}
 ```

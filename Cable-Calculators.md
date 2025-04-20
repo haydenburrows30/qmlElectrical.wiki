@@ -26,7 +26,7 @@ This document explains the calculations performed by the Cable Ampacity Calculat
 
 ### 5. Total Derated Ampacity
 
-**Formula:**  
+
 ```math
 I_{\text{derated}} = I_{\text{base}} \times f_{\text{temp}} \times f_{\text{group}} \times f_{\text{install}}
 ```
@@ -37,7 +37,7 @@ I_{\text{derated}} = I_{\text{base}} \times f_{\text{temp}} \times f_{\text{grou
 
 ### 6. Voltage Drop (per 100m)
 
-**Formula:**  
+
 ```math
 \Delta V = I \times (R \cos\phi + X \sin\phi)
 ```
@@ -67,7 +67,7 @@ This document explains the calculation performed by the Cable Charging Calculato
 
 ### 1. Charging Current Formula
 
-**Formula:**  
+
 ```math
 I_c = 2\pi f C V L \times 10^{-6}
 ```
@@ -255,7 +255,7 @@ $G: \text{Conductance (S/km)}$
 
 ### 5. Characteristic Impedance
 
-**Formula:**  
+
 ```math
 Z_c = \sqrt{\frac{Z}{Y}}
 ```
@@ -263,7 +263,7 @@ Z_c = \sqrt{\frac{Z}{Y}}
 
 ### 6. Surge Impedance Loading (SIL)
 
-**Formula:**  
+
 ```math
 \text{SIL} = \frac{V^2}{|Z_c|}
 ```
@@ -273,7 +273,7 @@ $Z_c: \text{Characteristic impedance } \Omega $
 
 ### 7. Propagation Constant
 
-**Formula:**  
+
 ```math
 \gamma = \sqrt{Z Y}
 ```
@@ -353,7 +353,7 @@ This document explains the calculations performed by the VR32 CL-7 Calculator (`
 
 ### 1. Total Length
 
-**Formula:**  
+
 ```math
 \text{Total Length (km)} = \text{Cable Length (km)} + \text{Load Distance (km)}
 ```

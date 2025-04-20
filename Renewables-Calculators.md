@@ -8,7 +8,7 @@ This document explains the calculations performed by the Wind Turbine Calculator
 
 ### 1. Swept Area
 
-**Formula:**  
+
 ```math
 A = \pi r^2
 ```
@@ -17,7 +17,7 @@ A = \pi r^2
 
 ### 2. Theoretical Power
 
-**Formula:**  
+
 ```math
 P_{\text{theoretical}} = 0.5 \cdot \rho \cdot A \cdot v^3
 ```
@@ -27,7 +27,7 @@ P_{\text{theoretical}} = 0.5 \cdot \rho \cdot A \cdot v^3
 
 ### 3. Actual Power Output
 
-**Formula:**  
+
 ```math
 P_{\text{actual}} = P_{\text{theoretical}} \cdot C_p \cdot \eta
 ```
@@ -39,7 +39,7 @@ P_{\text{actual}} = P_{\text{theoretical}} \cdot C_p \cdot \eta
 
 ### 4. Annual Energy Production (AEP)
 
-**Formula:**  
+
 ```math
 E_{\text{annual}} = \frac{P_{\text{actual}}}{1000} \cdot \text{capacity factor} \cdot 8760 / 1000
 ```
@@ -48,7 +48,7 @@ E_{\text{annual}} = \frac{P_{\text{actual}}}{1000} \cdot \text{capacity factor} 
 
 ### 5. Rated Capacity (kVA)
 
-**Formula:**  
+
 ```math
 \text{Rated Capacity} = \frac{P_{\text{actual}}}{1000 \cdot \text{PF}}
 ```
@@ -56,7 +56,7 @@ E_{\text{annual}} = \frac{P_{\text{actual}}}{1000} \cdot \text{capacity factor} 
 
 ### 6. Output Current
 
-**Formula:**  
+
 ```math
 I = \frac{P_{\text{actual}}}{\sqrt{3} \cdot 400 \cdot \text{PF}}
 ```
@@ -72,7 +72,7 @@ I = \frac{P_{\text{actual}}}{\sqrt{3} \cdot 400 \cdot \text{PF}}
 
 ### 9. Capacity Factor
 
-**Formula:**  
+
 ```math
 \text{Capacity Factor} = \frac{\text{Actual AEP}}{\text{Max possible AEP at rated power}}
 ```

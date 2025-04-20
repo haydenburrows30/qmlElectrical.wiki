@@ -64,7 +64,7 @@ This document explains the calculations performed by the Base Impedance Calculat
 
 ### 1. Base Impedance
 
-**Formula:**  
+
 ```math
 Z_{base} = V_{base}^2 / S_{base}
 ```
@@ -96,7 +96,7 @@ $S_{base}: \text{Base apparent power (VA, kVA, or MVA)} $
 
 ### 3. Base Admittance
 
-**Formula:**  
+
 ```math
 Y_{base} = 1 / Z_{base}
 ```
@@ -107,7 +107,7 @@ This document explains the calculations performed by the Per-Unit Impedance Calc
 
 ### 1. Per-Unit Impedance Conversion
 
-**Formula:**  
+
 ```math
 Z_{\text{pu,2}} = Z_{\text{pu,1}} \times \left(\frac{\text{MVA}_{b2}}{\text{MVA}_{b1}}\right) \times \left(\frac{\text{kV}_{b1}}{\text{kV}_{b2}}\right)^2
 ```

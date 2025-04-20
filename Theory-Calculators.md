@@ -72,7 +72,7 @@ This document explains the calculations performed by the RLC Calculator (`rlc.py
 
 ### 1. Resonant Frequency
 
-**Formula:**  
+
 ```math
 f_0 = \frac{1}{2\pi\sqrt{LC}}
 ```
@@ -207,7 +207,7 @@ This document explains the calculations performed by the Machine Calculator (`ma
 ```
 ### 5. Torque Calculation
 
-**Formula:**  
+
 ```math
 T = \frac{9550 \times P_{\text{out}}}{N}
 ```
@@ -257,7 +257,7 @@ This document explains the calculations performed by the Motor Calculator (`moto
 
 ### 1. Full Load Current (FLC)
 
-**Formula:**  
+
 ```math
 I_{FL} = \frac{P \times 1000}{\sqrt{3} \times V \times \eta \times PF}
 ```
@@ -279,7 +279,7 @@ I_{FL}: \text{Full Load Current (A)}
 
 ### 2. Starting Current
 
-**Formula:**  
+
 ```math
 I_{start} = I_{FL} \times M_{start}
 ```
@@ -293,7 +293,7 @@ M_{start}: \text{Starting Current Multiplier (depends on motor type and starting
 
 ### 3. Nominal Torque
 
-**Formula:**  
+
 ```math
 T_{nom} = \frac{9550 \times P}{N}
 ```
@@ -312,7 +312,7 @@ N: \text{Motor Speed (rpm)}
 
 ### 4. Starting Torque
 
-**Formula:**  
+
 ```math
 T_{start} = T_{nom} \times M_{torque}
 ```
@@ -351,7 +351,7 @@ If $I_{FL} \leq 10 A, recommend "1.5 mm²" cable, etc. $
 
 ### 7. Estimated Start Duration
 
-**Formula:**  
+
 ```math
 t_{est} = t_{start} \times F_{type} \times F_{method} \times \left(1 + \frac{P}{100}\right)
 ```
@@ -367,7 +367,7 @@ F_{method}: \text{Starting method factor}
 
 ### 8. Starting Energy Usage
 
-**Formula:**  
+
 ```math
 E_{start} = \sqrt{3} \times V \times I_{start} \times PF \times \left(\frac{t_{est}}{3600}\right) \times F_{adj}
 ```
@@ -386,7 +386,7 @@ This document explains the calculations performed by the ThreePhaseSineWaveModel
 
 ### 1. Waveform Generation
 
-**Formula:**  
+
 ```math
 v(t) = A \cdot \sin(2\pi f t + \theta)
 ```
@@ -415,7 +415,7 @@ Each phase (A, B, C) is generated with its own amplitude and phase angle.
 
 ### 3. Line-to-Line RMS
 
-**Formula:**  
+
 ```math
 \text{RMS}_{ab} = \sqrt{\frac{1}{N} \sum_{i=1}^N (y_a - y_b)^2}
 ```
@@ -454,7 +454,7 @@ similar for ${bc} \text{ and } {ca} $
 
 ### 6. Power Factor
 
-**Formula:**  
+
 ```math
 \text{PF} = |\cos(\text{current angle} - \text{voltage angle})|
 ```
@@ -472,7 +472,7 @@ This document explains the calculations performed by the Transformer Calculator 
 
 ### 1. Turns Ratio
 
-**Formula:**  
+
 ```math
 \text{Turns Ratio} = \frac{V_{primary}}{V_{secondary}}
 ```
@@ -490,7 +490,7 @@ V_{secondary}: \text{Secondary voltage (V)}
 
 - For certain vector groups (e.g., delta-wye), the ratio is multiplied by \(\sqrt{3}\) or other factors.
 
-**Formula:**  
+
 ```math
 \text{Corrected Ratio} = \text{Turns Ratio} \times \text{Vector Group Factor}
 ```
@@ -533,7 +533,7 @@ X\%: \text{Reactance percent}
 
 ### 6. Short Circuit Power
 
-**Formula:**  
+
 ```math
 S_{sc} = \frac{S_{rated} \times 100}{Z\%}
 ```
@@ -546,7 +546,7 @@ S_{rated}: \text{Rated apparent power (kVA)}
 
 ### 7. Voltage Drop
 
-**Formula:**  
+
 ```math
 \text{VD}\% = R\% \times \cos\phi + X\% \times \sin\phi
 ```
@@ -556,14 +556,14 @@ S_{rated}: \text{Rated apparent power (kVA)}
 
 ### 8. Copper Losses
 
-**Formula:**  
+
 ```math
 R\% = \frac{\text{Copper Losses} \times 100}{S_{rated} \times 1000}
 ```
 
 ### 9. Efficiency
 
-**Formula:**  
+
 ```math
 \text{Efficiency} = \frac{\text{Input Power} - \text{Losses}}{\text{Input Power}} \times 100
 ```
@@ -571,7 +571,7 @@ R\% = \frac{\text{Copper Losses} \times 100}{S_{rated} \times 1000}
 
 ### 10. Temperature Rise
 
-**Formula:**  
+
 ```math
 \text{Temp Rise} = \frac{\text{Copper Losses}}{S_{rated} \times \text{cooling factor}} + 30
 ```

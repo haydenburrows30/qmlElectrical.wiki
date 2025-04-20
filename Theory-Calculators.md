@@ -261,18 +261,18 @@ This document explains the calculations performed by the Motor Calculator (`moto
 I_{FL} = \frac{P \times 1000}{\sqrt{3} \times V \times \eta \times PF}
 ```
 ```math
-P: Motor Power (kW)
+P: \text{Motor Power (kW)}
 ```
 ```math
-V: Voltage (V)
+V: \text{Voltage (V)}
 ```math
-\eta: Efficiency (decimal, e.g. 0.9)
+\eta: \text{Efficiency (decimal, e.g. 0.9)}
 ```
 ```math
-PF: Power Factor (decimal, e.g. 0.85)
+PF: \text{Power Factor (decimal, e.g. 0.85)}
 ```
 ```math
-I_{FL}: Full Load Current (A)
+I_{FL}: \text{Full Load Current (A)}
 ```
 
 ### 2. Starting Current

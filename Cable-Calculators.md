@@ -4,8 +4,6 @@
 
 This document explains the calculations performed by the Cable Ampacity Calculator (`cable_ampacity.py`) for current carrying capacity and voltage drop of cables.
 
----
-
 ### 1. Base Ampacity
 
 - Looks up the closest standard cable size in a table for the selected insulation type (PVC or XLPE) and conductor material (Copper or Aluminum).
@@ -67,8 +65,6 @@ I_{\text{derated}} = I_{\text{base}} \times f_{\text{temp}} \times f_{\text{grou
 
 This document explains the calculation performed by the Cable Charging Calculator (`charging_calculator.py`) for cable charging current.
 
----
-
 ### 1. Charging Current Formula
 
 **Formula:**  
@@ -93,8 +89,6 @@ I_c = 2\pi f C V L \times 10^{-6}
 ## Transformer Line Calculator
 
 This document explains the calculations performed by the Transformer Line Calculator (`transformer_line_calculator.py`) for transformer, line, load, protection, and voltage regulation analysis.
-
----
 
 ### 1. Transformer Impedance
 
@@ -214,8 +208,6 @@ Z_{line} = R_{line} \cdot L + j X_{line} \cdot L
 
 This document explains the calculations performed by the Transmission Line Calculator (`transmission_calculator.py`) for overhead line parameters and performance.
 
----
-
 ### 1. Skin Effect
 
 **Formula:**
@@ -309,8 +301,6 @@ C = \frac{\sinh(\gamma l)}{Z_c}
 
 This document explains the calculations performed by the Voltage Drop Calculator (`voltage_drop_calculator.py`) for cable voltage drop and percentage drop.
 
----
-
 ### 1. Resistance and Reactance
 
 **Formulas:**  
@@ -360,8 +350,6 @@ $V_{\text{system}}: \text{System voltage (V) }$
 # VR32 CL-7 Calculator: Calculation Documentation
 
 This document explains the calculations performed by the VR32 CL-7 Calculator (`vr32_cl7_calculator.py`) for determining cable resistance, reactance, and impedance for a voltage regulator application.
-
----
 
 ### 1. Total Length
 

@@ -1,6 +1,6 @@
 # Theory Calculators
 
-## Harmonic Analysis Calculator: Calculation Documentation
+## Harmonic Analysis Calculator
 
 This document explains the calculations performed by the Harmonic Analysis Calculator (`harmonic_analysis.py`) for waveform synthesis and harmonic distortion analysis.
 
@@ -64,7 +64,7 @@ $$
 ```
 - Calculated for 1st, 3rd, 5th, 7th, 11th, and 13th harmonics
 
-## RLC Calculator: Calculation Documentation
+## RLC Calculator
 
 This document explains the calculations performed by the RLC Calculator (`rlc.py`) for analyzing series and parallel RLC circuits.
 
@@ -139,7 +139,6 @@ $$
 ## Machine Calculator
 
 This document explains the calculations performed by the Machine Calculator (`machine_calculator.py`) for electric machine characteristics.
-
 
 
 ### 1. Rated Current Calculation
@@ -252,7 +251,6 @@ If temperature rise exceeds the class limit, efficiency is reduced by up to 5% (
 ## Motor Calculator
 
 This document explains the calculations performed by the Motor Calculator (`motor_calculator.py`) for determining electric motor starting characteristics.
-
 
 
 ### 1. Full Load Current (FLC)
@@ -467,7 +465,6 @@ Returns a placeholder value based on frequency for demonstration. Not a true har
 ## Transformer Calculator
 
 This document explains the calculations performed by the Transformer Calculator (`transformer_calculator.py`) for transformer voltage, current, impedance, and efficiency.
-
 
 
 ### 1. Turns Ratio

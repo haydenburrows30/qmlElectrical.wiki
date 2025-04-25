@@ -374,7 +374,7 @@ Curve constants for each curve type:
   I_{fault} = \frac{V}{Z_{total}}
   ```
 
-## Instrument Transformer Calculator: Calculation Documentation
+## Instrument Transformer Calculator
 
 This document explains the calculations performed by the Instrument Transformer Calculator (`instrument_transformer.py`) for CT (Current Transformer) and VT (Voltage Transformer) parameters.
 

@@ -17,6 +17,7 @@ The sections below detail the calculations performed in the calculators.
 - [Transmission Line](Cable-Calculators#transmission-line-calculator)
 - [VR32](Cable-Calculators#vr32-cl-7-calculator)
 - [Transformer Line](Cable-Calculators#transformer-line-calculator)
+- [Cable Ampacity](Cable-Calculators#cable-ampacity-calculator)
 
 [Protection Calculators](Protection-Calculators)
 - [Battery](Protection-Calculators#battery-calculator)
@@ -24,15 +25,15 @@ The sections below detail the calculations performed in the calculators.
 - [Protection Relay](Protection-Calculators#protection-relay-calculator)
 - [Overcurrent](Protection-Calculators#overcurrent-protection-calculator)
 - [RGF](Protection-Calculators#refrgf-calculator)
-- [Instrument Transformer](Protection-Calculators#instrument-transformer-naming)
-- [Transformer & Line]
+- [Instrument Transformer](Protection-Calculators#instrument-transformer-calculator)
+- [Instrument Transformer Naming](Protection-Calculators#instrument-transformer-naming)
 - [Solkor Rf](Protection-Calculators#solkor-padding-resistance)
 - [Fault Current](Protection-Calculators#fault-current-calculator)
 - [Discrimination](Protection-Calculators#discrimination-analyzer)
+- [PF Correction](Protection-Calculators#power-factor-correction-calculator)
 
 [Renewables Calculators](Renewables-Calculators)
 - [Wind Generation](Renewables-Calculators#wind-turbine-calculator)
-- [Transformer & Line]
 - [Protection Calculations]
 
 [Theory Calculators](Theory-Calculators)

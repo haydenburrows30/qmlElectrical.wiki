@@ -523,3 +523,129 @@ For a given kVA and voltage:
 ```math
 I = \frac{\text{Adjusted kVA} \times 1000}{V_{system}}
 ```
+
+## SwitchboardManager
+
+A Qt-based Python class for managing switchboard schedules, circuits, and related data. Designed for integration with QML GUIs.
+
+### Features
+
+- Manages switchboard metadata (name, location, voltage, phases, main rating, type).
+- Maintains a list of circuits with properties such as destination, rating, poles, type, load, cable size, and more.
+- Provides a QML-friendly model (`CircuitModel`) for circuit data.
+- Calculates total load and utilization percent.
+- Validates circuit data for overload and cable sizing.
+- Supports adding, updating, and retrieving circuits.
+- Exports switchboard schedule to CSV and JSON.
+- Loads switchboard data from JSON (with or without file dialog).
+- Emits signals for property and data changes for QML binding.
+
+### Calculations
+
+#### 1. Total Load
+
+The total load is the sum of all circuit loads:
+
+```math
+\text{Total Load (kW)} = \sum_{i=1}^{N} \text{load}_i
+```
+
+#### 2. Utilization Percent
+
+The utilization percent is calculated as the ratio of the total load current to the main breaker rating:
+
+- For three-phase boards:
+  ```math
+  I_{\text{total}} = \frac{\text{Total Load (kW)} \times 1000}{V \times 1.73 \times \text{PF}}
+  ```
+- For single-phase boards:
+  ```math
+  I_{\text{total}} = \frac{\text{Total Load (kW)} \times 1000}{V \times \text{PF}}
+  ```
+- Utilization percent:
+  ```math
+  \text{Utilization (\%)} = \frac{I_{\text{total}}}{\text{Main Rating (A)}} \times 100
+  ```
+  Where \( V \) is the voltage (V), and PF (power factor) is assumed to be 0.8.
+
+#### 3. Circuit Validation
+
+##### Overload Check
+
+The maximum allowable load for a breaker is:
+
+```math
+\text{max\_load\_kW} = \text{rating}_A \times V \times \text{PF} \times \text{phase\_factor} / 1000
+```
+- For three-phase: phase_factor = 1.73, PF = 0.8
+- For single-phase: phase_factor = 1, PF = 0.8
+
+A circuit is "Overloaded" if:
+
+```math
+\text{load} > 0.8 \times \text{max\_load\_kW}
+```
+
+## Network Cabinet Calculator
+
+A Qt-based Python class for configuring and managing DC-M1 network cabinet layouts and properties. Designed for integration with QML GUIs.
+
+### Features
+
+- Manages all configuration parameters for a DC-M1 network cabinet, including ways, cable sizes, fuse ratings, conductor types, and more.
+- Supports both main and service panels, including cable sizes, lengths, and connection counts.
+- Handles site and project metadata (site name, number, customer, project, designer, revision, etc.).
+- Supports up to 5 revision entries with descriptions and tracking.
+- Provides QML properties and signals for all configuration fields.
+- Exports cabinet configuration to PDF (with optional diagram image).
+- Saves and loads configuration to/from JSON files.
+- Emits signals for all property changes for QML binding.
+
+### Calculations
+
+The NetworkCabinetCalculator primarily manages configuration data, but the following calculations are relevant:
+
+#### 1. Total Cable Length
+
+The total cable length for each way is tracked and can be summed:
+
+```math
+\text{Total Cable Length} = \sum_{i=1}^{N} \text{cable\_length}_i
+```
+
+#### 2. Connection Count
+
+The total number of connections is tracked for each way and for the service panel:
+
+```math
+\text{Total Connections} = \sum_{i=1}^{N} \text{connection\_count}_i + \text{servicePanelConnectionCount}
+```
+
+#### 3. Configuration Validation
+
+- Ensures all required fields (cable size, conductor type, fuse rating, etc.) are set for each way.
+- Validates that the number of active ways and revision entries are within allowed limits.
+
+#### 4. Revision Tracking
+
+- Maintains up to 5 revision entries, each with number, description, designer, date, and checked by.
+
+### Main Properties
+
+- `activeWays`: Number of active ways (int, 1–4)
+- `cableSizes`: List of main cable sizes (list of str)
+- `showStreetlightingPanel`, `showServicePanel`, `showDropperPlates`: Show/hide panels (bool)
+- `wayTypes`: List of way types (list of int, 0=630A, 1=2x160A, 2=1x160A+cover)
+- `fuseRatings`: List of fuse ratings (list of str)
+- `serviceCableSizes`: List of service cable sizes (list of str)
+- `conductorTypes`, `serviceConductorTypes`: List of conductor types (list of str)
+- `connectionCounts`: List of connection counts (list of int)
+- `cableLengths`: List of cable lengths (list of float)
+- `servicePanelLength`: Service panel cable length (float)
+- `servicePanelCableSize`, `servicePanelConductorType`: Service panel cable/conductor (str)
+- `servicePanelConnectionCount`: Service panel connection count (int)
+- `siteName`, `siteNumber`: Site metadata (str)
+- `sources`, `destinations`, `notes`, `phases`: Lists for each way (list of str)
+- `generalNotes`: General notes (str)
+- Header/footer: `customerName`, `customerEmail`, `projectName`, `orn`, `designer`, `revisionNumber`, `revisionDescription`, `checkedBy`
+- Revision management: `revisionCount` (int), `revisions` (list of dict)

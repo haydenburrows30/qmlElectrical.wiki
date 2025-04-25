@@ -19,27 +19,27 @@ The sections below detail the calculations performed in the calculators.
 - [Transformer Line](Cable-Calculators#transformer-line-calculator)
 
 [Protection Calculators](Protection-Calculators)
-- Battery(Protection-Calculators#battery-calculator)
-- Earthing(Protection-Calculators#earthing-calculator)
+- [Battery](Protection-Calculators#battery-calculator)
+- [Earthing](Protection-Calculators#earthing-calculator)
 - [Protection Relay](Protection-Calculators#protection-relay-calculator)
-- Overcurrent(Protection-Calculators#overcurrent-protection-calculator)
-- RGF(Protection-Calculators#refrgf-calculator)
-- Instrument Transformer(Protection-Calculators#instrument-transformer-naming)
-- Transformer & Line
-- Solkor Rf(Protection-Calculators#solkor-padding-resistance)
-- Fault Current(Protection-Calculators#fault-current-calculator)
-- Discrimination(Protection-Calculators#discrimination-analyzer)
+- [Overcurrent](Protection-Calculators#overcurrent-protection-calculator)
+- [RGF](Protection-Calculators#refrgf-calculator)
+- [Instrument Transformer](Protection-Calculators#instrument-transformer-naming)
+- [Transformer & Line]
+- [Solkor Rf](Protection-Calculators#solkor-padding-resistance)
+- [Fault Current](Protection-Calculators#fault-current-calculator)
+- [Discrimination](Protection-Calculators#discrimination-analyzer)
 
 [Renewables Calculators](Renewables-Calculators)
-- Wind Generation
-- Transformer & Line
-- Protection Calculations
+- [Wind Generation](Renewables-Calculators#wind-turbine-calculator)
+- [Transformer & Line]
+- [Protection Calculations]
 
 [Theory Calculators](Theory-Calculators)
-- RLC
-- Three Phase Waveforms
-- Sequence Components
-- Harmonics
-- Motoring Starting
-- Electric Machines
-- Tranformer
+- [RLC](Theory-Calculators#rlc-calculator)
+- [Three Phase Waveforms](Theory-Calculators#three-phase-sine-wave-calculator)
+- [Sequence Components](Theory-Calculators#sequence-component-calculator)
+- [Harmonics](Theory-Calculators#harmonic-analysis-calculator)
+- [Motoring Starting](Theory-Calculators#motor-calculator)
+- [Electric Machines](Theory-Calculators#machine-calculator)
+- [Tranformer](Theory-Calculators#transformer-calculator)

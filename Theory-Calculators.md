@@ -505,7 +505,7 @@ S: \text{Apparent power (VA)}
 V: \text{Line-to-line voltage (V)}
 ```
 
-## 4. Vector Group Current Correction
+### 4. Vector Group Current Correction
 
 For delta-wye, wye-delta, and other groups, the current calculation is adjusted according to the connection.
 

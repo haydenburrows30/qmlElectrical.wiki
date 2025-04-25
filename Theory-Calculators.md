@@ -578,7 +578,7 @@ R\% = \frac{\text{Copper Losses} \times 100}{S_{rated} \times 1000}
 - Cooling factor is typically 12 for ONAN cooling.
 
 
-## SequenceComponentCalculator
+## Sequence Component Calculator
 
 A Qt-based Python class for calculating three-phase sequence components (positive, negative, and zero) for voltages and currents in power systems. Designed for integration with QML GUIs.
 
@@ -605,64 +605,35 @@ Let:
 The sequence components are calculated as follows:
 
 **Positive Sequence:**
+```math
+V_1 = \frac{V_A + a V_B + a^2 V_C}{3}
 ```
-V_1 = (V_A + a V_B + a^2 V_C) / 3
-I_1 = (I_A + a I_B + a^2 I_C) / 3
+```math
+I_1 = \frac{I_A + a I_B + a^2 I_C}{3}
 ```
 
 **Negative Sequence:**
+```math
+V_2 = \frac{V_A + a^2 V_B + a V_C}{3}
 ```
-V_2 = (V_A + a^2 V_B + a V_C) / 3
-I_2 = (I_A + a^2 I_B + a I_C) / 3
+```math
+I_2 = \frac{I_A + a^2 I_B + a I_C}{3}
 ```
 
 **Zero Sequence:**
+```math
+V_0 = \frac{V_A + V_B + V_C}{3}
 ```
-V_0 = (V_A + V_B + V_C) / 3
-I_0 = (I_A + I_B + I_C) / 3
+```math
+I_0 = \frac{I_A + I_B + I_C}{3}
 ```
 
 **Unbalance Factors:**
+```math
+\text{Voltage Unbalance Factor (\%)} = 100 \times \frac{|V_2|}{|V_1|}
 ```
-Voltage Unbalance Factor (%) = 100 × |V_2| / |V_1|
-Current Unbalance Factor (%) = 100 × |I_2| / |I_1|
+```math
+\text{Current Unbalance Factor (\%)} = 100 \times \frac{|I_2|}{|I_1|}
 ```
 
 Where \( |V| \) denotes the magnitude of the phasor \( V \).
-
-### Slots
-
-- `setVoltageA(value: float)`, `setVoltageB(value: float)`, `setVoltageC(value: float)`
-- `setVoltageAngleA(value: float)`, `setVoltageAngleB(value: float)`, `setVoltageAngleC(value: float)`
-- `setCurrentA(value: float)`, `setCurrentB(value: float)`, `setCurrentC(value: float)`
-- `setCurrentAngleA(value: float)`, `setCurrentAngleB(value: float)`, `setCurrentAngleC(value: float)`
-- `resetToBalanced()`: Resets all values to a balanced three-phase system.
-- `createUnbalancedExample()`: Sets example values for an unbalanced system.
-- `createFaultExample(fault_type: str)`: Sets example values for a specified fault type. Supported types:
-  - `"Single Line-to-Ground"`
-  - `"Line-to-Line"`
-  - `"Double Line-to-Ground"`
-  - `"Three-Phase"`
-
-### Usage Example
-
-```python
-from models.theory.sequence_component_calculator import SequenceComponentCalculator
-
-calc = SequenceComponentCalculator()
-calc.voltageA = 230.0
-calc.voltageB = 215.0
-calc.voltageC = 245.0
-calc.voltageAngleA = 0.0
-calc.voltageAngleB = -115.0
-calc.voltageAngleC = 125.0
-
-print("Positive sequence voltage magnitude:", calc.voltagePositiveMagnitude)
-print("Voltage unbalance factor (%):", calc.voltageUnbalanceFactor)
-```
-
-### Notes
-
-- All angles are in degrees.
-- All calculations are performed using complex phasor arithmetic.
-- Designed for use with PySide6 and QML, but can be used standalone in Python.

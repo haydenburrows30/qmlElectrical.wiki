@@ -5,7 +5,7 @@ The sections below detail the calculations performed in the calculators.
 [Basic Calculators](Basic-Calculators)
 - Impedance
 - Resistor Divider
-- Ohms Law
+- [Ohms Law](Basic-Calculators#ohms-law-calculator)
 - Base Impedance
 - kW/kVAR/A Conversion
 - Unit Converter

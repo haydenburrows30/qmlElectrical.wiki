@@ -636,4 +636,4 @@ I_0 = \frac{I_A + I_B + I_C}{3}
 \text{Current Unbalance Factor (\%)} = 100 \times \frac{|I_2|}{|I_1|}
 ```
 
-Where \( |V| \) denotes the magnitude of the phasor \( V \).
+Where $|V|$ denotes the magnitude of the phasor $V$

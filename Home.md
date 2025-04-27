@@ -46,5 +46,5 @@ The sections below detail the calculations performed in the calculators.
 - [Harmonics](Theory-Calculators#harmonic-analysis-calculator)
 - [Motoring Starting](Theory-Calculators#motor-calculator)
 - [Electric Machines](Theory-Calculators#machine-calculator)
-- [Tranformer](Theory-Calculators#transformer-calculator)
+- [Transformer](Theory-Calculators#transformer-calculator)
 - [Fourier-Laplace-Z](Theory-Calculators#transform-calculators)
